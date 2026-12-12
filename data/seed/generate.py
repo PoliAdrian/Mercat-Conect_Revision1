@@ -66,17 +66,18 @@ MARKETS = [  # nombre real, lat, lng, abre, cierra, ofertas desde
     ("Benimaclet (barrio)", 39.4893, -0.3585, time(8, 0), time(14, 30), time(11, 30)),  # Plaça de Benimaclet
 ]
 LOCKERS = [(0, "LOCKER-RUZ-01"), (0, "LOCKER-RUZ-02"), (1, "LOCKER-COL-01"), (2, "LOCKER-CEN-01"), (3, "LOCKER-BEN-01")]
-STALLS = [  # (mercado, nombre ficticio, categoria, mitad del catalogo)
+STALLS = [  # (mercado, nombre ficticio, categoria, mitad del catalogo o nombres concretos)
     (0, "Frutería La Huerta de Pepa", "fruta", 0), (0, "Pescados Mar de Ruzafa", "pescado", 0),
-    (0, "Forn del Barri", "panaderia", 0), (0, "Carnes Ca Tonet", "carne", 0),
+    (0, "Forn del Barri", "panaderia", 0), (0, "Carnes Ca Tonet", "carne", ("Ternera picada", "Longaniza", "Pollo troceado")),
     (1, "Verduras Hermanos Soler", "verdura", None), (1, "Selectos Mestre", "charcuteria", None),
     (1, "Pescadería Las Gaviotas", "pescado", 1), (1, "Horno San Vicente", "panaderia", 1),
-    (2, "Fruta Els Tarongers", "fruta", 1), (2, "Carnicería Casa Paco", "carne", 1),
+    (2, "Fruta Els Tarongers", "fruta", 1), (2, "Carnicería Casa Paco", "carne", ("Ternera picada", "Costillas de cerdo", "Longaniza")),
     (2, "Despensa El Cabanyal", "despensa", None), (2, "Lácteos La Alquería", "lacteos", None),
     # Benimaclet: nombres y calles de directorios de barrio (datos NO verificados); las coordenadas de
     # BEN_COORDS son APROXIMADAS (+-100 m) y las ofertas, stock y precios son inventados (demo).
     (3, "Pescadería Pepito", "pescado", None), (3, "Ultramarinos Javi", "despensa", None),
-    (3, "La Nueva Pollería Tere", "carne", 0), (3, "Carnicería El Rincón de José", "carne", 1),
+    (3, "La Nueva Pollería Tere", "carne", ("Pollo troceado", "Pechuga de pollo")),
+    (3, "Carnicería El Rincón de José", "carne", ("Ternera picada", "Longaniza", "Costillas de cerdo")),
     (3, "Horno Panadería (Salvador Almenar 2)", "panaderia", 0),
     (3, "Frutas y Verduras Francisco Catalá", "fruta", None), (3, "Panadería Ignacio", "panaderia", 1),
     (3, "Vegeta", "verdura", None),
@@ -101,7 +102,8 @@ CATALOG = {  # nombre, unidad, peso unitario (g), IVA %, alergenos, clase de fri
     "pescado": [("Merluza", "bandeja 400 g", 400, 10, ["pescado"], R, 780), ("Gambas", "bandeja 300 g", 300, 10, ["crustaceos"], R, 1250),
                 ("Sardinas", "bandeja 500 g", 500, 10, ["pescado"], R, 520), ("Mejillones", "malla 1 kg", 1000, 10, ["moluscos"], R, 410),
                 ("Dorada", "unidad 450 g", 450, 10, ["pescado"], R, 690)],
-    "carne": [("Pollo troceado", "bandeja 800 g", 800, 10, [], R, 640), ("Longaniza", "bandeja 400 g", 400, 10, ["sulfitos"], R, 560),
+    "carne": [("Pollo troceado", "bandeja 800 g", 800, 10, [], R, 640), ("Pechuga de pollo", "bandeja 600 g", 600, 10, [], R, 680),
+              ("Longaniza", "bandeja 400 g", 400, 10, ["sulfitos"], R, 560),
               ("Ternera picada", "bandeja 500 g", 500, 10, [], R, 720), ("Costillas de cerdo", "bandeja 700 g", 700, 10, [], R, 590)],
     "panaderia": [("Barra de pan", "unidad 250 g", 250, 4, ["gluten"], A, 120), ("Hogaza de espelta", "unidad 600 g", 600, 4, ["gluten"], A, 340),
                   ("Bollería surtida", "bolsa 6 uds", 360, 10, ["gluten", "huevo", "lacteos"], A, 450),
@@ -254,7 +256,12 @@ class Builder:
             self.stalls.append(st)
             self.add("stalls", id=sid, market_id=self.markets[mi]["id"], name=name, category=cat, owner_user_id=owner,
                      verified_at=base, payout_account_ref=f"acct_demo_{i + 1:02d}", lat=slat, lng=slng)
-            pool_p = CATALOG[cat] if half is None else CATALOG[cat][half::2]
+            if half is None:
+                pool_p = CATALOG[cat]
+            elif isinstance(half, int):
+                pool_p = CATALOG[cat][half::2]
+            else:
+                pool_p = [item for item in CATALOG[cat] if item[0] in half]
             for (pn, unit, wg, vat, al, fc, price) in pool_p:
                 pid = self.uid("product")
                 p = {"id": pid, "stall": st, "name": pn, "usual": price, "food_class": fc, "weight": wg}

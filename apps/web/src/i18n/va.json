@@ -27,10 +27,10 @@
   "myOffers": "Les meues ofertes",
   "payouts": "Cobraments",
   "impact": "Impacte",
-  "stalls": "Paradetes",
+  "stalls": "Parades",
   "donations": "Donacions",
   "quality": "Qualitat",
-  "guardrails": "Barana"
+  "guardrails": "Baranes"
  },
  "lang": {
   "switch": "Canviar a castellà"
@@ -40,7 +40,7 @@
   "off": "Actualització en directe desconnectada, reintentant"
  },
  "offline": {
-  "banner": "Sense connexió: pots veure l'últim llistat, però no comprar.",
+  "banner": "Sense connexió: pots vore l'últim llistat, però no comprar.",
   "noBuy": "Sense connexió no es pot reservar: l'estoc és en directe."
  },
  "points": {
@@ -78,7 +78,17 @@
    "distance": "Més prop de mi"
   },
   "empty": "Ara mateix no hi ha ofertes amb estos filtres.",
-  "filters": "Cercar i filtrar"
+  "filters": "Buscar i filtrar"
+ },
+ "category": {
+  "carne": "Carn",
+  "charcuteria": "Xarcuteria",
+  "despensa": "Rebost",
+  "fruta": "Fruita",
+  "lacteos": "Làctics",
+  "panaderia": "Forn",
+  "pescado": "Peix",
+  "verdura": "Verdura"
  },
  "offer": {
   "closesIn": "Tanca en {n} min",
@@ -115,7 +125,7 @@
   "lockerAmbient": "taquilla",
   "allergens": "Al·lèrgens",
   "noAllergens": "cap",
-  "consumeToday": "Consumeix hui",
+  "consumeToday": "Consumir hui",
   "bestBefore": "Consum preferent",
   "qty": "Quantitat",
   "less": "Menys",
@@ -124,7 +134,12 @@
   "total": "Total: {price} · {pts} punts",
   "serverRecalc": "El servidor recalcula sempre el preu, els punts i les regles en reservar.",
   "costFor": "Cost: {n} punts per {q} {unit}",
-  "seeWhy": "Veure per què"
+  "seeWhy": "Vore per què",
+  "pointsExplainShort": "Els punts servixen per a repartir el gènere entre més veïns; no tenen valor en diners.",
+  "fairPointsTag": "{n} pts · repartiment just",
+  "youPay": "Pagues hui",
+  "youSave": "Estalvies {save}",
+  "pointsCostLabel": "Punts de repartiment"
  },
  "reasons": {},
  "rules": {},
@@ -159,7 +174,11 @@
   "noAccount": "No tens compte?",
   "haveAccount": "Ja tens compte?",
   "demoHint": "A la demo usa els correus .test del seed.",
-  "registerSub": "Després verificarem la teua majoria d'edat."
+  "registerSub": "Després verificarem la teua majoria d'edat.",
+  "quickDemo": "Accés ràpid de demo",
+  "quickNeighbor": "Veïna (Marta)",
+  "quickProducer": "Parada (Pepa)",
+  "quickManager": "Ajuntament (Gestió)"
  },
  "age": {
   "title": "Verifica la teua edat",
@@ -171,8 +190,8 @@
   "docHint": "Ex.: 12345678Z. Verificació simulada de la demo.",
   "ok": "Edat verificada. El teu compte està actiu.",
   "already": "La teua edat ja està verificada.",
-  "adult": "Sóc major de 18",
-  "minor": "Sóc menor de 18"
+  "adult": "Soc major de 18",
+  "minor": "Soc menor de 18"
  },
  "orders": {
   "title": "Les meues comandes",
@@ -202,7 +221,7 @@
    "REFUNDED": "Reemborsada"
   },
   "help": {
-   "HELD": "Tens uns minuts per a pagar abans que s'alliberi el producte.",
+   "HELD": "Tens uns minuts per a pagar abans que s'allibere el producte.",
    "PAID": "La parada rebrà la teua comanda tot seguit.",
    "EXPIRED_HOLD": "No es va pagar a temps i el producte s'ha alliberat.",
    "PREPARING": "La parada està preparant la teua comanda.",
@@ -272,11 +291,15 @@
   "newPhoto": "Foto del producte (opcional)",
   "photoHint": "JPEG, PNG o WebP, màxim 2 MB.",
   "photoTooBig": "La foto supera els 2 MB.",
-  "photoType": "Format no admès. Usa JPEG, PNG o WebP.",
+  "photoType": "Format no admés. Usa JPEG, PNG o WebP.",
   "photoFailed": "L'oferta està publicada, però la foto no s'ha pogut pujar.",
-  "newNameLen": "El nom ha de tenir entre 2 i 80 caràcters.",
+  "newNameLen": "El nom ha de tindre entre 2 i 80 caràcters.",
   "newUnitReq": "Indica la unitat del producte.",
-  "newPrice": "Indica un preu vàlid."
+  "newPrice": "Indica un preu vàlid.",
+  "photoPreview": "Vista prèvia",
+  "removePhoto": "Llevar foto",
+  "sectionProduct": "Producte",
+  "sectionOffer": "Condicions de l'oferta"
  },
  "prod": {
   "orders": "Comandes",
@@ -286,13 +309,45 @@
   "noOrders": "No hi ha comandes.",
   "slot": "compartiment {n}",
   "accept": "Accepta i prepara",
+  "acceptAssign": "Accepta i assigna taquilla",
   "deposit": "Deposita a la taquilla",
+  "depositSlot": "Deposita al #{n}",
+  "viewLockerSlot": "Vore taquilla #{n}",
+  "recentlyDeposited": "Acabats de depositar",
+  "depositedBadge": "Depositat al #{n}",
+  "workbenchBadge": "Taula de parada · En directe",
+  "ordersActiveCount": "{n} actius",
   "withdraw": "Retira",
   "noOffers": "No hi ha ofertes.",
   "noPayouts": "Encara no hi ha liquidacions.",
   "reject": "Rebutja i reemborsa",
   "publishDraft": "Publica",
   "deleteDraft": "Elimina l'esborrany"
+ },
+ "lockerHandoff": {
+  "titlePreparing": "Depòsit a la taquilla",
+  "titleDeposited": "Comanda a la taquilla",
+  "compartmentLabel": "Compartiment",
+  "pinLabel": "Codi d'obertura de la parada",
+  "pinShort": "PIN {pin}",
+  "coldChain": "Refrigerat 3–4 °C",
+  "ambientZone": "Ambient 20 °C",
+  "zoneColdTitle": "Zona freda · 3–4 °C (1–6)",
+  "zoneAmbientTitle": "Zona ambient · 20 °C (7–12)",
+  "bayTitle": "Plànol de taquilla · 12 compartiments",
+  "step1": "1. Introduïx el codi a la taquilla",
+  "step2": "2. Deposita la comanda al compartiment #{n}",
+  "step3": "3. Tanca la porta per a avisar el veí",
+  "confirmBtn": "Confirma el depòsit al compartiment #{n}",
+  "confirmBtnFallback": "Confirma el depòsit a la taquilla",
+  "confirming": "Confirmant el depòsit…",
+  "confirmedTitle": "Depositat · Veí avisat",
+  "confirmedSub": "Porta bloquejada i codi de recollida enviat automàticament al comprador.",
+  "viewLiveLocker": "Vore taquilla en directe",
+  "done": "Fet",
+  "close": "Tanca",
+  "slotAssigned": "Assignat",
+  "slotLocked": "Ocupat"
  },
  "payout": {
   "PENDING": "Pendent",
@@ -312,12 +367,21 @@
   "noShow": "No arreplegats",
   "denial": "Denegacions per punts",
   "lockerUse": "Ús de taquilles",
-  "co2": "CO2 evitat",
+  "co2": "CO₂ evitat",
   "na": "n/d",
   "revenue": "Ingressos de productors",
   "heatmap": "Comandes per dia i hora",
   "day": "Dia",
   "openData": "Dades obertes (CSV)",
+  "heroSection": "Impacte principal",
+  "opsSection": "Indicadors operatius",
+  "heatmapLess": "Menys",
+  "heatmapMore": "Més",
+  "downloadCsv": "Descarregar CSV",
+  "openDataSub": "Exportació agregada i anonimitzada per a transparència municipal.",
+  "csvImpact": "Resum d'impacte",
+  "csvOffers": "Ofertes per dia",
+  "csvSellthrough": "Taxa de venda",
   "wd": {
    "0": "Dg",
    "1": "Dl",
@@ -339,7 +403,7 @@
   "stallCategory": "Categoria",
   "owner": "ID d'usuari titular",
   "ownerHint": "Opcional.",
-  "createStall": "Dóna d'alta",
+  "createStall": "Dona d'alta",
   "stallCreated": "Parada «{name}» creada.",
   "donations": "Donacions",
   "noDonations": "Encara no hi ha donacions.",
@@ -377,11 +441,16 @@
   "reset": "Reinicia les dades",
   "resetConfirm": "Sí, reinicia",
   "resetDone": "Dades reiniciades.",
+  "resetHint": "Restaura mercats, parades, ofertes i saldos d'exemple.",
+  "dangerZone": "Dades de demostració",
   "pause": "Pausa el rellotge",
   "resume": "Reprén el rellotge",
   "paused": "Rellotge en pausa",
   "tools": "Ferramentes de demo",
-  "lockers": "Taquilles virtuals"
+  "lockers": "Taquilles virtuals",
+  "techModeOn": "Mode tècnic actiu",
+  "techModeToggle": "Mode tècnic",
+  "clientMode": "Mode presentació"
  },
  "lock": {
   "title": "Taquilles virtuals",
@@ -398,6 +467,7 @@
   "slotSel": "Compartiment",
   "codeLabel": "Codi introduït",
   "codeOk": "Codi acceptat.",
+  "techSim": "Simulació tècnica",
   "status": {
    "FREE": "Lliure",
    "RESERVED": "Reservada",
@@ -405,7 +475,7 @@
    "OUT_OF_SERVICE": "Fora de servei"
   },
   "cut": "Talla la xarxa",
-  "restore": "Restableix la xarxa",
+  "restore": "Restablix la xarxa",
   "online": "En línia",
   "offline": "Sense xarxa (opera amb els codis que tenia)"
  },
@@ -440,7 +510,7 @@
  "ui": {
   "today": "Hui",
   "hi": "Hola, {name}",
-  "heroSubUser": "El que sobra hui als mercats, a preu rescatat.",
+  "heroSubUser": "Excedent fresc de hui als mercats de València.",
   "balance": "El teu saldo de punts",
   "pointsRenew": "es renoven el {day}",
   "verifyTitle": "Verifica la teua edat per a reservar",
@@ -449,23 +519,26 @@
   "swipeHint": "Llisca per a vore més",
   "offersCount": "{n} ofertes",
   "offersCount_one": "{n} oferta",
-  "emptyTitle": "No hi ha ofertes amb aquests filtres",
+  "emptyTitle": "No hi ha ofertes amb estos filtres",
   "emptyNone": "No hi ha productes ara mateix",
-  "emptyNoneSub": "Quan una paradeta publique, apareixerà ací a l'instant.",
-  "emptySub":"Prova una altra categoria o lleva algun filtre. Les paradetes publiquen cada dia.",
+  "emptyNoneSub": "Quan una parada publique, apareixerà ací a l'instant.",
+  "emptySub": "Prova una altra categoria o lleva algun filtre. Les parades publiquen cada dia.",
   "clearFilters": "Llevar filtres",
-  "heroKicker": "Contra el malbaratament als mercats de València",
-  "heroTitle": "El que sobra hui al mercat, a preu rescatat",
-  "heroSub": "Les paradetes publiquen el producte fresc que no vendran. Tu el reserves amb els teus punts setmanals i el recollixes en una taquilla refrigerada.",
+  "heroKicker": "Mercats Municipals de València",
+  "heroTitle": "Rescata l'excedent fresc del mercat",
+  "heroSub": "Ofertes diàries de les parades de València, amb repartiment just per punts.",
+  "howItWorks1": "1. La parada publica el que sobra",
+  "howItWorks2": "2. Reserves amb estalvi i punts",
+  "howItWorks3": "3. Reculls amb codi sense malbaratament",
   "signup": "Crear compte",
   "enter": "Entrar",
-  "chooseCustomer": "Sóc client o consumidor",
+  "chooseCustomer": "Soc client o consumidor",
   "chooseCustomerSub": "Reserva ofertes i recull-les a la taquilla.",
-  "chooseBusiness": "Sóc productor o gestió",
-  "chooseBusinessSub": "Publica l'excedent del dia o mira l'impacte del mercat.",
-  "producerKicker": "Panell de la paradeta",
-  "producerTitle": "Hola, ací tens el teu dia",
-  "producerSub": "Publica el que sobra, prepara les comandes i revisa les teues ofertes.",
+  "chooseBusiness": "Soc productor o gestió",
+  "chooseBusinessSub": "Publica l'excedent del dia o consulta l'impacte.",
+  "producerKicker": "Panell de la parada",
+  "producerTitle": "La teua jornada a la parada",
+  "producerSub": "Publica excedents en segons i gestiona recollides.",
   "publishBig": "Publicar oferta",
   "kpis": "Resum",
   "kpiActive": "Ofertes actives",
@@ -480,6 +553,6 @@
   "noOffersYet": "Encara no has publicat res",
   "noOffersYetSub": "Publicar tarda menys de 30 segons.",
   "unitsLeft": "Queden {n}",
-  "credits": "Fotos d'exemple: Wikimedia Commons (CC0, domini públic, CC BY i CC BY-SA)."
+  "credits": "Imatges de producte: generades per a esta demo i Wikimedia Commons (CC0, domini públic, CC BY i CC BY-SA) · dades sintètiques."
  }
 }

@@ -7,7 +7,7 @@ const META: Record<OrderStatus, { icon: IconName; tone: 'info' | 'warn' | 'bad' 
   HELD: { icon: 'clock', tone: 'warn' },
   PAID: { icon: 'check', tone: 'info' },
   EXPIRED_HOLD: { icon: 'x', tone: 'bad' },
-  PREPARING: { icon: 'tool', tone: 'info' },
+  PREPARING: { icon: 'box', tone: 'info' },
   CANCELLED_BY_PRODUCER: { icon: 'x', tone: 'bad' },
   IN_LOCKER: { icon: 'lock', tone: 'ok' },
   PICKED_UP: { icon: 'check', tone: 'ok' },
@@ -19,7 +19,11 @@ const META: Record<OrderStatus, { icon: IconName; tone: 'info' | 'warn' | 'bad' 
 export function StatusBadge({ s }: { s: OrderStatus }) {
   const { t } = useI18n()
   const m = META[s] ?? { icon: 'info' as IconName, tone: 'info' as const }
-  return <Badge icon={m.icon} tone={m.tone}>{t(`order.status.${s}`, {}, s)}</Badge>
+  return (
+    <Badge icon={m.icon} tone={m.tone}>
+      {t(`order.status.${s}`, {}, s)}
+    </Badge>
+  )
 }
 
 export function orderTitle(o: Order): string {

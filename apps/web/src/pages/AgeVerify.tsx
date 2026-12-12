@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import { ErrorBox, Field, Notice, PageTitle } from '../components/ui'
+import { Icon } from '../components/Icon'
 import { useI18n } from '../i18n'
 import { useAuth } from '../state/auth'
 
@@ -60,20 +61,59 @@ export function AgeVerify() {
     e.preventDefault()
   }
 
-  if (user?.age_verified && !done) return <Notice icon="check">{t('age.already')}</Notice>
-  return (
-    <form onSubmit={submit} className="card mx-auto max-w-md space-y-4 p-5">
-      <PageTitle sub={t('age.sub')}>{t('age.title')}</PageTitle>
-      <Notice icon="info">{t('age.privacy')}</Notice>
-      {done && <Notice icon="check">{t('age.ok')}</Notice>}
-      {!!err && <ErrorBox error={err} />}
-      <Field label={t("age.doc")} hint={t('age.docHint')}>
-        <input className="input" required value={token} onChange={(e) => setToken(e.target.value)} autoComplete="off" />
-      </Field>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <button type="button" className="btn btn-primary" disabled={busy || !state || !token} onClick={() => callback(state, token, 'adult')}>{t('age.adult')}</button>
-        <button type="button" className="btn btn-secondary" disabled={busy || !state || !token} onClick={() => callback(state, token, 'minor')}>{t('age.minor')}</button>
+  if (user?.age_verified && !done) {
+    return (
+      <div className="mx-auto max-w-md py-6">
+        <Notice icon="check">{t('age.already')}</Notice>
       </div>
-    </form>
+    )
+  }
+
+  return (
+    <div className="mx-auto max-w-md py-4 sm:py-8">
+      <form onSubmit={submit} className="card space-y-5 p-6 sm:p-8">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-dark">
+            <Icon name="check" className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
+            <PageTitle sub={t('age.sub')}>{t('age.title')}</PageTitle>
+          </div>
+        </div>
+
+        <Notice icon="info">{t('age.privacy')}</Notice>
+        {done && <Notice icon="check">{t('age.ok')}</Notice>}
+        {!!err && <ErrorBox error={err} />}
+
+        <Field label={t('age.doc')} hint={t('age.docHint')}>
+          <input
+            className="input font-mono tabular-nums"
+            required
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
+            autoComplete="off"
+          />
+        </Field>
+
+        <div className="grid gap-3 pt-1 sm:grid-cols-2">
+          <button
+            type="button"
+            className="btn btn-primary w-full"
+            disabled={busy || !state || !token}
+            onClick={() => callback(state, token, 'adult')}
+          >
+            {t('age.adult')}
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary w-full"
+            disabled={busy || !state || !token}
+            onClick={() => callback(state, token, 'minor')}
+          >
+            {t('age.minor')}
+          </button>
+        </div>
+      </form>
+    </div>
   )
 }

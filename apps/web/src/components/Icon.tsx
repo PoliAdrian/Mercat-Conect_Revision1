@@ -1,5 +1,5 @@
 // Iconos SVG propios (trazo 24x24). Sin dependencias externas.
-const P: Record<string, string> = {
+const P = {
   leaf: 'M20 4C10 4 4 9 4 16c0 2 1 4 3 4 7 0 13-6 13-16zM4 20c3-5 7-8 11-10',
   fish: 'M2 12c4-6 11-7 15-3l5-3v12l-5-3c-4 4-11 3-15-3zM15 11h.01',
   basket: 'M3 9h18l-2 11H5L3 9zM8 9l3-5M16 9l-3-5M9 13v4M15 13v4M12 13v4',
@@ -31,13 +31,28 @@ const P: Record<string, string> = {
   play: 'M7 4l13 8-13 8V4z',
   pin: 'M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
-}
+  download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+  chevronRight: 'M9 6l6 6-6 6',
+  chevronDown: 'M6 9l6 6 6-6',
+  arrowRight: 'M5 12h14M13 6l6 6-6 6',
+  sliders: 'M4 7h10M18 7h2M14 5v4M4 17h4M12 17h8M8 15v4M4 12h16',
+} as const
 
 export type IconName = keyof typeof P
 
 export function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d={P[name]} />
     </svg>
   )
