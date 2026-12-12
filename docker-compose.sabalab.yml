@@ -1,0 +1,91 @@
+# Despliegue adaptado a sabaserver (Coolify) con límites de RAM y seed automático.
+# No requiere fichero .env en el repositorio; cualquier variable puede sobreescribirse desde Coolify.
+
+services:
+  db:
+    image: postgres:16.4-alpine
+    mem_limit: 256m
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mercat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mercat}
+      POSTGRES_DB: ${POSTGRES_DB:-mercat}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mercat} -d ${POSTGRES_DB:-mercat}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.20.2
+    mem_limit: 64m
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    mem_limit: 256m
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://mercat:mercat@db:5432/mercat}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DEMO_SEED: ${DEMO_SEED:-42}
+      DEMO_CLOCK_START: ${DEMO_CLOCK_START:-2026-10-16T11:30:00}
+      AGE_VERIFIER: ${AGE_VERIFIER:-fake}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-fake}
+      LOCKER_TRANSPORT: ${LOCKER_TRANSPORT:-sim}
+      NOTIFIERS: ${NOTIFIERS:-inapp,email}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SECRET_KEY: ${SECRET_KEY:-demo-only-secret-key-no-usar-fuera-de-localhost}
+      PERSON_HASH_KEY: ${PERSON_HASH_KEY:-demo-only-person-hash-key}
+      DEMO_LOCATION: ${DEMO_LOCATION:-39.4893,-0.3585}
+      FORCE_SEED: ${FORCE_SEED:-false}
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        uv run --project apps/api alembic -c apps/api/alembic.ini upgrade head
+        uv run --project apps/api python -c "import os, subprocess, sys, psycopg; force = os.environ.get('FORCE_SEED', '').lower() == 'true'; conn = psycopg.connect(os.environ['DATABASE_URL'].replace('postgresql+psycopg://', 'postgresql://')); n = conn.execute('SELECT count(*) FROM markets').fetchone()[0]; conn.close(); sys.exit(subprocess.call(['uv', 'run', '--project', 'apps/api', 'python', 'data/seed/run.py']) if (force or n == 0) else 0)"
+        exec uv run --project apps/api uvicorn app.main:app --app-dir apps/api --host 0.0.0.0 --port 8000
+    volumes:
+      - uploads:/app/.demo/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: apps/web
+      dockerfile: Dockerfile
+    mem_limit: 256m
+    environment:
+      API_TARGET: http://api:8000
+      WEB_PORT: "5173"
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: ${WEB_ALLOWED_HOSTS:-mercatconect.sabalab.es}
+    expose:
+      - "5173"
+    depends_on:
+      - api
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:5173/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:
