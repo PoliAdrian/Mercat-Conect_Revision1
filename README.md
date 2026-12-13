@@ -8,13 +8,20 @@ Los puestos publican lo que les sobra cada día a precio reducido, los vecinos r
 
 ## Demo
 
-[![Demo de Mercat-Conect](docs/assets/demo-poster.jpg)](docs/assets/demo.mp4)
+### Mercados Municipales (sector público)
+[![Demo de Mercat-Conect — Mercados Municipales](docs/assets/demo-mercados-poster.jpg)](docs/assets/demo-mercados.mp4)
 
-*Clic en la imagen para ver el vídeo de la demo (49 s, 1080p @ 60 fps) · [`docs/assets/demo.mp4`](docs/assets/demo.mp4).*
+*Clic en la imagen para ver el vídeo (43 s, 1080p @ 60 fps) · [`docs/assets/demo-mercados.mp4`](docs/assets/demo-mercados.mp4).*
 
-- **Resumen ejecutivo — Línea A (Mercados Municipales, 1 pág. A4):** [`docs/mercat-conect-linea-a-mercados.pdf`](docs/mercat-conect-linea-a-mercados.pdf) (fuente: [`docs/mercat-conect-linea-a-mercados.html`](docs/mercat-conect-linea-a-mercados.html)).
-- **Resumen ejecutivo — Línea B (Empresas · Ley 1/2025, 1 pág. A4):** [`docs/mercat-conect-linea-b-empresas.pdf`](docs/mercat-conect-linea-b-empresas.pdf) (fuente: [`docs/mercat-conect-linea-b-empresas.html`](docs/mercat-conect-linea-b-empresas.html)).
-- **Resumen ejecutivo combinado (One-Pager A4):** [`docs/mercat-conect-pitch.pdf`](docs/mercat-conect-pitch.pdf) (fuente: [`docs/mercat-conect-pitch.html`](docs/mercat-conect-pitch.html)).
+### Empresas de alimentación (sector privado)
+[![Demo de Mercat-Conect — Empresas de alimentación](docs/assets/demo-empresas-poster.jpg)](docs/assets/demo-empresas.mp4)
+
+*Clic en la imagen para ver el vídeo (32 s, 1080p @ 60 fps) · [`docs/assets/demo-empresas.mp4`](docs/assets/demo-empresas.mp4).*
+
+### Resúmenes ejecutivos (1 página A4)
+- **Mercados Municipales (sector público):** [`docs/mercat-conect-linea-a-mercados.pdf`](docs/mercat-conect-linea-a-mercados.pdf) (fuente: [`docs/mercat-conect-linea-a-mercados.html`](docs/mercat-conect-linea-a-mercados.html)).
+- **Empresas de alimentación (sector privado):** [`docs/mercat-conect-linea-b-empresas.pdf`](docs/mercat-conect-linea-b-empresas.pdf) (fuente: [`docs/mercat-conect-linea-b-empresas.html`](docs/mercat-conect-linea-b-empresas.html)).
+- **Resumen combinado:** [`docs/mercat-conect-pitch.pdf`](docs/mercat-conect-pitch.pdf) (fuente: [`docs/mercat-conect-pitch.html`](docs/mercat-conect-pitch.html)).
 
 ## Arranque
 

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Mercat-Conect · Línea B — Cumplimiento Ley 1/2025 para Empresas Alimentarias</title>
+<title>Mercat-Conect — Gestión de excedentes y donaciones para empresas de alimentación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -18,9 +18,7 @@
     --navy: #0f4c75;
     --navy-soft: #e6f1f8;
     --saffron: #f5b82e;
-    --saffron-ink: #7c4d00;
     --ok: #136f45;
-    --ok-soft: #e6f6ee;
     --ink: #0f1b24;
     --ink-2: #354552;
     --muted: #526270;
@@ -64,8 +62,8 @@
   }
   .hero-title span { color: var(--saffron); display: block; }
   .hero-lead { font-size: 7.95pt; line-height: 1.42; color: rgba(255, 255, 255, 0.88); max-width: 170mm; }
-  .content { padding: 4.4mm 13mm 3.2mm 13mm; flex: 1; display: block; }
-  .content > section { margin-bottom: 3.7mm; }
+  .content { padding: 4.6mm 13mm 3.4mm 13mm; flex: 1; display: block; }
+  .content > section { margin-bottom: 3.9mm; }
   .content > section:last-child { margin-bottom: 0; }
   .section-tag { display: flex; align-items: center; gap: 5.5px; margin-bottom: 1mm; }
   .tag-num {
@@ -78,38 +76,36 @@
     letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); margin-bottom: 2mm;
   }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.2mm; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
   .col-ruled { border-top: 1.3pt solid var(--navy); padding-top: 1.8mm; }
-  .col-ruled.alert { border-top-color: var(--saffron); }
   .col-ruled h3 { font-family: var(--font-display); font-size: 8pt; font-weight: 700; color: var(--ink); margin-bottom: 0.8mm; line-height: 1.22; }
-  .col-ruled p { font-size: 7.3pt; line-height: 1.38; color: var(--ink-2); }
+  .col-ruled p { font-size: 7.35pt; line-height: 1.39; color: var(--ink-2); }
   .col-ruled strong { color: var(--ink); font-weight: 600; }
-  .card { background: var(--canvas); border: 1px solid var(--border); border-radius: 8px; padding: 2.7mm 3.4mm; }
+  .card { background: var(--canvas); border: 1px solid var(--border); border-radius: 8px; padding: 2.8mm 3.4mm; }
   .card-kicker {
     font-family: var(--font-display); font-size: 6.5pt; font-weight: 800; color: var(--ok);
     text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.8mm;
   }
   .card h3 { font-family: var(--font-display); font-size: 8.1pt; font-weight: 700; color: var(--ink); margin-bottom: 0.9mm; line-height: 1.22; }
-  .card p { font-size: 7.25pt; line-height: 1.38; color: var(--ink-2); }
+  .card p { font-size: 7.3pt; line-height: 1.39; color: var(--ink-2); }
   .card strong { color: var(--ink); font-weight: 600; }
   .preview-band {
-    background: var(--navy-dark); color: #ffffff; border-radius: 9px; padding: 3.4mm 4.2mm;
+    background: var(--navy-dark); color: #ffffff; border-radius: 9px; padding: 3.5mm 4.2mm;
     display: grid; grid-template-columns: 74mm 1fr; gap: 4.5mm; align-items: center;
   }
   .preview-img-wrap { width: 74mm; border-radius: 5px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.22); background: #ffffff; }
   .preview-img-wrap img { width: 100%; display: block; }
   .preview-kicker { font-family: var(--font-display); font-size: 6.9pt; font-weight: 700; color: var(--saffron); margin-bottom: 0.9mm; }
   .preview-copy h3 { font-family: var(--font-display); font-size: 9pt; font-weight: 800; color: #ffffff; margin-bottom: 1.1mm; line-height: 1.22; }
-  .preview-copy p { font-size: 7.25pt; line-height: 1.38; color: rgba(255, 255, 255, 0.86); margin-bottom: 1.4mm; }
+  .preview-copy p { font-size: 7.3pt; line-height: 1.39; color: rgba(255, 255, 255, 0.86); margin-bottom: 1.5mm; }
   .preview-copy strong { color: #ffffff; font-weight: 600; }
   .demo-note {
     background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(245, 184, 46, 0.38);
-    border-radius: 5px; padding: 1.4mm 2.3mm; font-size: 6.85pt; line-height: 1.35; color: rgba(255, 255, 255, 0.88);
+    border-radius: 5px; padding: 1.5mm 2.3mm; font-size: 6.9pt; line-height: 1.36; color: rgba(255, 255, 255, 0.88);
   }
   .demo-note strong { color: var(--saffron); font-weight: 700; }
   .phase-card {
     background: var(--canvas); border: 1px solid var(--border); border-radius: 8px;
-    padding: 2.6mm 3.2mm; border-top: 2pt solid var(--navy);
+    padding: 2.7mm 3.2mm; border-top: 2pt solid var(--navy);
   }
   .phase-card.highlight { border-top-color: var(--ok); }
   .phase-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 0.9mm; white-space: nowrap; }
@@ -117,14 +113,14 @@
   .phase-card.highlight .phase-badge { color: var(--ok); }
   .phase-meta { font-size: 6.35pt; font-weight: 600; color: var(--muted); }
   .phase-card h3 { font-family: var(--font-display); font-size: 7.9pt; font-weight: 700; color: var(--ink); margin-bottom: 0.8mm; line-height: 1.2; }
-  .phase-card p { font-size: 7.1pt; line-height: 1.36; color: var(--ink-2); }
+  .phase-card p { font-size: 7.2pt; line-height: 1.37; color: var(--ink-2); }
   .phase-card strong { color: var(--ink); font-weight: 600; }
   .pilot-strip {
     background: var(--canvas); border: 1px solid var(--border); border-left: 3pt solid var(--saffron);
-    border-radius: 8px; padding: 2.5mm 3.6mm;
-    display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 4.5mm; align-items: center;
+    border-radius: 8px; padding: 2.7mm 3.6mm;
+    display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 4.5mm; align-items: center;
   }
-  .pilot-strip p { font-size: 7.2pt; line-height: 1.37; color: var(--ink-2); }
+  .pilot-strip p { font-size: 7.3pt; line-height: 1.38; color: var(--ink-2); }
   .pilot-strip strong { color: var(--ink); font-weight: 700; }
   .pilot-team { border-left: 1px solid var(--border); padding-left: 4mm; }
   .footer {
@@ -147,14 +143,14 @@
       </span>
       <span>Mercat-Conect</span>
       <span class="brand-sep">|</span>
-      <span class="brand-sub">Módulo de cumplimiento · Sector privado alimentario</span>
-      <span class="brand-pill">Línea B · Ley 1/2025</span>
+      <span class="brand-sub">Gestión de excedentes y donaciones</span>
+      <span class="brand-pill">Empresas de alimentación</span>
     </div>
     <h1 class="hero-title">
-      Cumplimiento trazable de la Ley 1/2025,
-      <span>sin hojas de cálculo ni riesgo de sanción.</span>
+      Controla tus mermas diarias,
+      <span>sin hojas de cálculo ni papeleo.</span>
     </h1>
-    <p class="hero-lead">Software operativo para distribuidores, industria alimentaria y cadenas obligadas por la Ley 1/2025: registra el excedente diario y su destino, gestiona acuerdos y justificantes de donación y genera informes listos para inspección.</p>
+    <p class="hero-lead">Una herramienta sencilla para distribuidores, supermercados e industria alimentaria: registra qué sobra cada día, da salida o dona el género con comprobante y ten los datos ordenados para dirección y para la nueva normativa de desperdicio.</p>
   </header>
 
   <main class="content">
@@ -162,21 +158,21 @@
     <section>
       <div class="section-tag">
         <span class="tag-num">01</span>
-        <span class="tag-label">Obligación legal y dolor operativo</span>
+        <span class="tag-label">El problema en el día a día</span>
       </div>
-      <h2>La Ley 1/2025 exige plan de prevención, jerarquía de destinos y acuerdos de donación</h2>
+      <h2>Cada semana se pierde género y tiempo administrativo por falta de registro simple</h2>
       <div class="grid-3">
-        <div class="col-ruled alert">
-          <h3>Sanciones de 2.001 a 60.000&nbsp;€</h3>
-          <p>La <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025, de 1 de abril (BOE núm. 80)</a> obliga a agentes de la cadena alimentaria (salvo microempresas &lt;10 trabajadores y establecimientos ≤1.300&nbsp;m²) a tener <strong>plan de prevención</strong>; carecer de él es infracción grave.</p>
+        <div class="col-ruled">
+          <h3>Mermas sin visibilidad</h3>
+          <p>En muchos centros y almacenes el sobrante se anota tarde, en papel o en Excels distintos. Sin datos claros, resulta difícil saber <strong>cuánto se pierde y en qué producto</strong>.</p>
         </div>
         <div class="col-ruled">
-          <h3>Mermas sin trazabilidad</h3>
-          <p>Distribuidores, cooperativas y cadenas registran hoy excedentes, ventas rebajadas y entregas benéficas en hojas de cálculo dispersas que no sirven como prueba ante una inspección.</p>
+          <h3>Donaciones manuales</h3>
+          <p>Coordinar entregas con bancos de alimentos o entidades locales por teléfono o WhatsApp consume tiempo de almacén y deja los <strong>justificantes dispersos</strong>.</p>
         </div>
         <div class="col-ruled">
-          <h3>Donaciones con fricción</h3>
-          <p>Formalizar acuerdos con entidades sociales y emitir justificantes de entrega lote a lote consume tiempo diario del equipo de calidad y almacén cuando se hace en papel.</p>
+          <h3>Documentación al día</h3>
+          <p>Con la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025</a>, las empresas alimentarias medianas y grandes deben llevar un plan de prevención y registrar sus donaciones de forma ordenada.</p>
         </div>
       </div>
     </section>
@@ -184,38 +180,38 @@
     <section>
       <div class="section-tag">
         <span class="tag-num">02</span>
-        <span class="tag-label">Módulo de cumplimiento sobre el motor de Mercat-Conect</span>
+        <span class="tag-label">Qué hace la herramienta</span>
       </div>
-      <h2>Tres piezas para cubrir la operativa diaria y cualquier inspección</h2>
+      <h2>Apunta lo que sobra, dónalo con comprobante y saca el resumen automático</h2>
       <div class="grid-3">
         <div class="card">
           <div class="card-kicker">01 · Registro diario</div>
-          <h3>Excedentes y jerarquía legal</h3>
-          <p>Alta rápida por centro o almacén registrando el destino real de cada lote: <strong>venta rebajada, donación humana, alimentación animal o compostaje</strong>, con peso y fecha trazables.</p>
+          <h3>Qué sobra y adónde va</h3>
+          <p>En segundos el equipo registra el lote sobrante y su destino real: <strong>venta rebajada, donación, alimentación animal o compost</strong>. Así sabes cuánto pierdes cada semana y dónde.</p>
         </div>
         <div class="card">
           <div class="card-kicker">02 · Entidades sociales</div>
-          <h3>Acuerdos y justificantes</h3>
-          <p>Directorio de convenios activos con bancos de alimentos y entidades locales, derivación digital de lotes no vendidos y <strong>justificante de entrega</strong> descargable por operación.</p>
+          <h3>Donaciones sin papeleo</h3>
+          <p>Avisa a bancos de alimentos y entidades colaboradoras desde la propia app y guarda automáticamente el <strong>comprobante de cada entrega</strong>, sin papeles sueltos ni mensajes perdidos.</p>
         </div>
         <div class="card">
-          <div class="card-kicker">03 · Auditoría</div>
-          <h3>Informe para inspección</h3>
-          <p>Panel agregado por establecimiento y periodo con kilos rescatados, donados y tasa de aprovechamiento, exportable en <strong>CSV e informe de plan de prevención</strong>.</p>
+          <div class="card-kicker">03 · Informes</div>
+          <h3>Resumen listo en un clic</h3>
+          <p>Saca informes automáticos por mes o por centro con kilos aprovechados y donados, listos para revisar con dirección o presentar si te los piden en una auditoría.</p>
         </div>
       </div>
     </section>
 
     <section class="preview-band">
       <div class="preview-img-wrap">
-        <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-admin-impact.png" alt="Motor de analítica, trazabilidad y exportación CSV de Mercat-Conect">
+        <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-admin-impact.png" alt="Panel de seguimiento, donaciones y exportación CSV de Mercat-Conect">
       </div>
       <div class="preview-copy">
-        <div class="preview-kicker">Motor operativo ya construido (prototipo funcional)</div>
-        <h3>Trazabilidad de lotes, donaciones y exportación lista para auditoría</h3>
-        <p>El motor base de Mercat-Conect ya registra excedentes, controla salidas, deriva sobrantes a entidades sociales y genera indicadores en vivo y descargas CSV por centro.</p>
+        <div class="preview-kicker">Base operativa ya construida (prototipo funcional)</div>
+        <h3>Seguimiento de excedentes, donaciones y exportación en CSV</h3>
+        <p>El motor de Mercat-Conect ya registra excedentes diarios, gestiona salidas, deriva género a entidades sociales y genera métricas claras y descargables por centro.</p>
         <div class="demo-note">
-          <strong>Estado honesto de la Línea B:</strong> el núcleo de registro, donación y analítica ya funciona en la demo; las pantallas específicas de <strong>acuerdos, justificantes e informe Ley 1/2025</strong> se adaptan junto al primer cliente piloto.
+          <strong>Estado del prototipo:</strong> la base de registro, donación y analítica ya funciona en la demo; las vistas específicas de <strong>acuerdos, justificantes e informe de prevención</strong> se adaptan a la operativa real de cada empresa.
         </div>
       </div>
     </section>
@@ -223,52 +219,52 @@
     <section>
       <div class="section-tag">
         <span class="tag-num">03</span>
-        <span class="tag-label">Por qué encaja en el sector privado</span>
+        <span class="tag-label">Cómo se implanta</span>
       </div>
-      <h2>Responde a una obligación legal con decisiones más ágiles que el sector público</h2>
+      <h2>Arranque ligero, sin hardware y pensado para equipos con poco tiempo</h2>
       <div class="grid-3">
         <div class="phase-card highlight">
           <div class="phase-head">
-            <span class="phase-badge">Arranque · 4–6 sem.</span>
-            <span class="phase-meta">Sin hardware</span>
+            <span class="phase-badge">Sin obra</span>
+            <span class="phase-meta">Web y móvil</span>
           </div>
-          <h3>Implantación ligera</h3>
-          <p>Sin obras ni taquillas físicas: 100&nbsp;% web y móvil sobre el flujo actual de almacén o tienda. Operativo en un primer centro piloto en pocas semanas.</p>
+          <h3>Implantación progresiva</h3>
+          <p>Funciona desde cualquier móvil u ordenador sobre el flujo actual de tienda o almacén, sin instalaciones ni taquillas físicas.</p>
         </div>
         <div class="phase-card">
           <div class="phase-head">
-            <span class="phase-badge">Modelo SaaS B2B</span>
-            <span class="phase-meta">Predecible</span>
+            <span class="phase-badge">A medida</span>
+            <span class="phase-meta">Suscripción</span>
           </div>
-          <h3>Suscripción por centro</h3>
-          <p>Cuota mensual orientativa de <strong>150–350&nbsp;€/mes por centro</strong> (escalable por volumen/cadena) más puesta en marcha inicial y alta de entidades receptoras.</p>
+          <h3>Modelo flexible por centro</h3>
+          <p>Suscripción adaptada al número de centros y volumen de cada empresa, evitando desarrollos a medida largos y costosos.</p>
         </div>
         <div class="phase-card">
           <div class="phase-head">
-            <span class="phase-badge">Retorno medible</span>
-            <span class="phase-meta">Legal + margen</span>
+            <span class="phase-badge">Impacto real</span>
+            <span class="phase-meta">Ahorro + orden</span>
           </div>
-          <h3>Cumplimiento y ahorro</h3>
-          <p>Reduce el riesgo sancionador, recorta costes de retirada de residuos, recupera margen vía venta rebajada y aporta <strong>métricas ESG verificables</strong>.</p>
+          <h3>Menos merma y más control</h3>
+          <p>Reduce costes de retirada de residuos, recupera margen en producto rebajado y mantiene todo el histórico de donaciones al día.</p>
         </div>
       </div>
     </section>
 
     <section class="pilot-strip">
       <div>
-        <p><strong>Propuesta de piloto B2B (60 días):</strong> implantación en <strong>1 centro o almacén</strong> de una empresa alimentaria para co-diseñar el flujo real de mermas, justificantes de donación e informe de prevención, con acceso prioritario y tarifa de socio fundador.</p>
+        <p><strong>¿Quieres verlo en acción?</strong> Te enseñamos el prototipo actual y valoramos juntos cómo adaptarlo a tu operativa en una primera prueba piloto.</p>
       </div>
       <div class="pilot-team">
         <p><strong>Adrián Sabater</strong> · Promotor y desarrollo · València</p>
-        <p>Demo base y código: <a href="https://github.com/PoliAdrian/Mercat-Conect_Revision1">github.com/PoliAdrian/Mercat-Conect_Revision1</a></p>
+        <p>Demo y código: <a href="https://github.com/PoliAdrian/Mercat-Conect_Revision1">github.com/PoliAdrian/Mercat-Conect_Revision1</a></p>
       </div>
     </section>
 
   </main>
 
   <footer class="footer">
-    <span>Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025 (BOE núm. 80, 2 abr. 2025)</a>. Documento informativo; no constituye asesoramiento jurídico y su aplicación debe comprobarse caso por caso.</span>
-    <span style="white-space:nowrap;">Mercat-Conect · Línea B (Empresas)</span>
+    <span>Referencia normativa: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025 (BOE núm. 80)</a>. Documento informativo; no constituye asesoramiento jurídico.</span>
+    <span style="white-space:nowrap;">Mercat-Conect · Empresas de alimentación</span>
   </footer>
 
 </div>
