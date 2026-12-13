@@ -89,7 +89,7 @@ def get_clock() -> Clock:
     global _clock
     if _clock is None:
         s = get_settings()
-        _clock = DemoClock(parse_dt(s.DEMO_CLOCK_START)) if s.DEMO_MODE else SystemClock()
+        _clock = DemoClock(parse_dt(s.DEMO_CLOCK_START), paused=s.DEMO_CLOCK_PAUSED) if s.DEMO_MODE else SystemClock()
     return _clock
 
 

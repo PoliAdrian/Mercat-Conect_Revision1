@@ -136,6 +136,8 @@ def reset(db: Session = Depends(get_db)):
     c = get_clock()
     if isinstance(c, DemoClock):
         c.set(parse_dt(s.DEMO_CLOCK_START))
+        if s.DEMO_CLOCK_PAUSED:
+            c.pause()
     ratelimit.clear()
     analytics.reset_state()
     t = get_transport()
