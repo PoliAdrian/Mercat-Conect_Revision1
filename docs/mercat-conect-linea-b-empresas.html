@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mercat-Conect · Línea B — Cumplimiento Ley 1/2025 para Empresas Alimentarias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --canvas: #ffffff;
+    --paper: #f6f8fa;
+    --navy-dark: #09324f;
+    --navy: #0f4c75;
+    --navy-soft: #e6f1f8;
+    --saffron: #f5b82e;
+    --saffron-ink: #7c4d00;
+    --ok: #136f45;
+    --ok-soft: #e6f6ee;
+    --ink: #0f1b24;
+    --ink-2: #354552;
+    --muted: #526270;
+    --border: rgba(15, 27, 36, 0.11);
+  }
+  html, body {
+    width: 210mm; height: 297mm;
+    font-family: var(--font-sans); color: var(--ink); background: var(--paper);
+    font-size: 7.75pt; line-height: 1.4; font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--navy); text-decoration: underline; text-decoration-color: rgba(15, 76, 117, 0.42); text-underline-offset: 1.4pt; }
+  .page {
+    width: 210mm; height: 296.8mm; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--paper);
+  }
+  .masthead {
+    background: linear-gradient(135deg, #061c2e 0%, var(--navy-dark) 55%, var(--navy) 100%);
+    color: #ffffff; padding: 5.8mm 13mm 5.2mm 13mm; flex-shrink: 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 7px;
+    font-family: var(--font-display); font-size: 8.2pt; font-weight: 700;
+    margin-bottom: 2.6mm; white-space: nowrap;
+  }
+  .brand-mark {
+    width: 16px; height: 16px; border-radius: 4.5px;
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-sep { color: rgba(255, 255, 255, 0.34); font-weight: 400; }
+  .brand-sub { font-family: var(--font-sans); color: rgba(255, 255, 255, 0.8); font-weight: 500; font-size: 7.6pt; }
+  .brand-pill {
+    margin-left: auto; background: rgba(245, 184, 46, 0.18); border: 1px solid rgba(245, 184, 46, 0.45);
+    color: var(--saffron); font-size: 6.8pt; font-weight: 700; padding: 0.6mm 2.3mm; border-radius: 99px;
+  }
+  .hero-title {
+    font-family: var(--font-display); font-size: 19pt; font-weight: 800;
+    letter-spacing: -0.028em; line-height: 1.1; margin-bottom: 2.1mm;
+  }
+  .hero-title span { color: var(--saffron); display: block; }
+  .hero-lead { font-size: 7.95pt; line-height: 1.42; color: rgba(255, 255, 255, 0.88); max-width: 170mm; }
+  .content { padding: 4.4mm 13mm 3.2mm 13mm; flex: 1; display: block; }
+  .content > section { margin-bottom: 3.7mm; }
+  .content > section:last-child { margin-bottom: 0; }
+  .section-tag { display: flex; align-items: center; gap: 5.5px; margin-bottom: 1mm; }
+  .tag-num {
+    background: var(--navy-soft); color: var(--navy); font-family: var(--font-display);
+    font-size: 6.4pt; font-weight: 800; padding: 0.45mm 1.9mm; border-radius: 99px;
+  }
+  .tag-label { font-size: 6.8pt; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  h2 {
+    font-family: var(--font-display); font-size: 10pt; font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); margin-bottom: 2mm;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.2mm; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+  .col-ruled { border-top: 1.3pt solid var(--navy); padding-top: 1.8mm; }
+  .col-ruled.alert { border-top-color: var(--saffron); }
+  .col-ruled h3 { font-family: var(--font-display); font-size: 8pt; font-weight: 700; color: var(--ink); margin-bottom: 0.8mm; line-height: 1.22; }
+  .col-ruled p { font-size: 7.3pt; line-height: 1.38; color: var(--ink-2); }
+  .col-ruled strong { color: var(--ink); font-weight: 600; }
+  .card { background: var(--canvas); border: 1px solid var(--border); border-radius: 8px; padding: 2.7mm 3.4mm; }
+  .card-kicker {
+    font-family: var(--font-display); font-size: 6.5pt; font-weight: 800; color: var(--ok);
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.8mm;
+  }
+  .card h3 { font-family: var(--font-display); font-size: 8.1pt; font-weight: 700; color: var(--ink); margin-bottom: 0.9mm; line-height: 1.22; }
+  .card p { font-size: 7.25pt; line-height: 1.38; color: var(--ink-2); }
+  .card strong { color: var(--ink); font-weight: 600; }
+  .preview-band {
+    background: var(--navy-dark); color: #ffffff; border-radius: 9px; padding: 3.4mm 4.2mm;
+    display: grid; grid-template-columns: 74mm 1fr; gap: 4.5mm; align-items: center;
+  }
+  .preview-img-wrap { width: 74mm; border-radius: 5px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.22); background: #ffffff; }
+  .preview-img-wrap img { width: 100%; display: block; }
+  .preview-kicker { font-family: var(--font-display); font-size: 6.9pt; font-weight: 700; color: var(--saffron); margin-bottom: 0.9mm; }
+  .preview-copy h3 { font-family: var(--font-display); font-size: 9pt; font-weight: 800; color: #ffffff; margin-bottom: 1.1mm; line-height: 1.22; }
+  .preview-copy p { font-size: 7.25pt; line-height: 1.38; color: rgba(255, 255, 255, 0.86); margin-bottom: 1.4mm; }
+  .preview-copy strong { color: #ffffff; font-weight: 600; }
+  .demo-note {
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(245, 184, 46, 0.38);
+    border-radius: 5px; padding: 1.4mm 2.3mm; font-size: 6.85pt; line-height: 1.35; color: rgba(255, 255, 255, 0.88);
+  }
+  .demo-note strong { color: var(--saffron); font-weight: 700; }
+  .phase-card {
+    background: var(--canvas); border: 1px solid var(--border); border-radius: 8px;
+    padding: 2.6mm 3.2mm; border-top: 2pt solid var(--navy);
+  }
+  .phase-card.highlight { border-top-color: var(--ok); }
+  .phase-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 0.9mm; white-space: nowrap; }
+  .phase-badge { font-family: var(--font-display); font-size: 6.4pt; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; }
+  .phase-card.highlight .phase-badge { color: var(--ok); }
+  .phase-meta { font-size: 6.35pt; font-weight: 600; color: var(--muted); }
+  .phase-card h3 { font-family: var(--font-display); font-size: 7.9pt; font-weight: 700; color: var(--ink); margin-bottom: 0.8mm; line-height: 1.2; }
+  .phase-card p { font-size: 7.1pt; line-height: 1.36; color: var(--ink-2); }
+  .phase-card strong { color: var(--ink); font-weight: 600; }
+  .pilot-strip {
+    background: var(--canvas); border: 1px solid var(--border); border-left: 3pt solid var(--saffron);
+    border-radius: 8px; padding: 2.5mm 3.6mm;
+    display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 4.5mm; align-items: center;
+  }
+  .pilot-strip p { font-size: 7.2pt; line-height: 1.37; color: var(--ink-2); }
+  .pilot-strip strong { color: var(--ink); font-weight: 700; }
+  .pilot-team { border-left: 1px solid var(--border); padding-left: 4mm; }
+  .footer {
+    padding: 2.5mm 13mm 3mm 13mm; border-top: 1px solid var(--border); background: var(--canvas);
+    display: flex; justify-content: space-between; align-items: center; gap: 6mm;
+    font-size: 6.55pt; color: var(--muted); flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+          <path d="M19 4C11 4 5 9 5 17c0 1.2.2 2.2.5 3 1.8-.3 3.4-1 4.8-2.1 5.2-1.2 8.7-5.9 8.7-13.9Z" stroke="#f5b82e" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M6 19c2.5-3.2 5.6-6.2 9.5-8.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>Mercat-Conect</span>
+      <span class="brand-sep">|</span>
+      <span class="brand-sub">Módulo de cumplimiento · Sector privado alimentario</span>
+      <span class="brand-pill">Línea B · Ley 1/2025</span>
+    </div>
+    <h1 class="hero-title">
+      Cumplimiento trazable de la Ley 1/2025,
+      <span>sin hojas de cálculo ni riesgo de sanción.</span>
+    </h1>
+    <p class="hero-lead">Software operativo para distribuidores, industria alimentaria y cadenas obligadas por la Ley 1/2025: registra el excedente diario y su destino, gestiona acuerdos y justificantes de donación y genera informes listos para inspección.</p>
+  </header>
+
+  <main class="content">
+
+    <section>
+      <div class="section-tag">
+        <span class="tag-num">01</span>
+        <span class="tag-label">Obligación legal y dolor operativo</span>
+      </div>
+      <h2>La Ley 1/2025 exige plan de prevención, jerarquía de destinos y acuerdos de donación</h2>
+      <div class="grid-3">
+        <div class="col-ruled alert">
+          <h3>Sanciones de 2.001 a 60.000&nbsp;€</h3>
+          <p>La <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025, de 1 de abril (BOE núm. 80)</a> obliga a agentes de la cadena alimentaria (salvo microempresas &lt;10 trabajadores y establecimientos ≤1.300&nbsp;m²) a tener <strong>plan de prevención</strong>; carecer de él es infracción grave.</p>
+        </div>
+        <div class="col-ruled">
+          <h3>Mermas sin trazabilidad</h3>
+          <p>Distribuidores, cooperativas y cadenas registran hoy excedentes, ventas rebajadas y entregas benéficas en hojas de cálculo dispersas que no sirven como prueba ante una inspección.</p>
+        </div>
+        <div class="col-ruled">
+          <h3>Donaciones con fricción</h3>
+          <p>Formalizar acuerdos con entidades sociales y emitir justificantes de entrega lote a lote consume tiempo diario del equipo de calidad y almacén cuando se hace en papel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-tag">
+        <span class="tag-num">02</span>
+        <span class="tag-label">Módulo de cumplimiento sobre el motor de Mercat-Conect</span>
+      </div>
+      <h2>Tres piezas para cubrir la operativa diaria y cualquier inspección</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-kicker">01 · Registro diario</div>
+          <h3>Excedentes y jerarquía legal</h3>
+          <p>Alta rápida por centro o almacén registrando el destino real de cada lote: <strong>venta rebajada, donación humana, alimentación animal o compostaje</strong>, con peso y fecha trazables.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">02 · Entidades sociales</div>
+          <h3>Acuerdos y justificantes</h3>
+          <p>Directorio de convenios activos con bancos de alimentos y entidades locales, derivación digital de lotes no vendidos y <strong>justificante de entrega</strong> descargable por operación.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">03 · Auditoría</div>
+          <h3>Informe para inspección</h3>
+          <p>Panel agregado por establecimiento y periodo con kilos rescatados, donados y tasa de aprovechamiento, exportable en <strong>CSV e informe de plan de prevención</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-band">
+      <div class="preview-img-wrap">
+        <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-admin-impact.png" alt="Motor de analítica, trazabilidad y exportación CSV de Mercat-Conect">
+      </div>
+      <div class="preview-copy">
+        <div class="preview-kicker">Motor operativo ya construido (prototipo funcional)</div>
+        <h3>Trazabilidad de lotes, donaciones y exportación lista para auditoría</h3>
+        <p>El motor base de Mercat-Conect ya registra excedentes, controla salidas, deriva sobrantes a entidades sociales y genera indicadores en vivo y descargas CSV por centro.</p>
+        <div class="demo-note">
+          <strong>Estado honesto de la Línea B:</strong> el núcleo de registro, donación y analítica ya funciona en la demo; las pantallas específicas de <strong>acuerdos, justificantes e informe Ley 1/2025</strong> se adaptan junto al primer cliente piloto.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-tag">
+        <span class="tag-num">03</span>
+        <span class="tag-label">Por qué encaja en el sector privado</span>
+      </div>
+      <h2>Responde a una obligación legal con decisiones más ágiles que el sector público</h2>
+      <div class="grid-3">
+        <div class="phase-card highlight">
+          <div class="phase-head">
+            <span class="phase-badge">Arranque · 4–6 sem.</span>
+            <span class="phase-meta">Sin hardware</span>
+          </div>
+          <h3>Implantación ligera</h3>
+          <p>Sin obras ni taquillas físicas: 100&nbsp;% web y móvil sobre el flujo actual de almacén o tienda. Operativo en un primer centro piloto en pocas semanas.</p>
+        </div>
+        <div class="phase-card">
+          <div class="phase-head">
+            <span class="phase-badge">Modelo SaaS B2B</span>
+            <span class="phase-meta">Predecible</span>
+          </div>
+          <h3>Suscripción por centro</h3>
+          <p>Cuota mensual orientativa de <strong>150–350&nbsp;€/mes por centro</strong> (escalable por volumen/cadena) más puesta en marcha inicial y alta de entidades receptoras.</p>
+        </div>
+        <div class="phase-card">
+          <div class="phase-head">
+            <span class="phase-badge">Retorno medible</span>
+            <span class="phase-meta">Legal + margen</span>
+          </div>
+          <h3>Cumplimiento y ahorro</h3>
+          <p>Reduce el riesgo sancionador, recorta costes de retirada de residuos, recupera margen vía venta rebajada y aporta <strong>métricas ESG verificables</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pilot-strip">
+      <div>
+        <p><strong>Propuesta de piloto B2B (60 días):</strong> implantación en <strong>1 centro o almacén</strong> de una empresa alimentaria para co-diseñar el flujo real de mermas, justificantes de donación e informe de prevención, con acceso prioritario y tarifa de socio fundador.</p>
+      </div>
+      <div class="pilot-team">
+        <p><strong>Adrián Sabater</strong> · Promotor y desarrollo · València</p>
+        <p>Demo base y código: <a href="https://github.com/PoliAdrian/Mercat-Conect_Revision1">github.com/PoliAdrian/Mercat-Conect_Revision1</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025 (BOE núm. 80, 2 abr. 2025)</a>. Documento informativo; no constituye asesoramiento jurídico y su aplicación debe comprobarse caso por caso.</span>
+    <span style="white-space:nowrap;">Mercat-Conect · Línea B (Empresas)</span>
+  </footer>
+
+</div>
+</body>
+</html>

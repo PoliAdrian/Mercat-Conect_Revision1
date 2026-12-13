@@ -12,7 +12,9 @@ Los puestos publican lo que les sobra cada día a precio reducido, los vecinos r
 
 *Clic en la imagen para ver el vídeo de la demo (49 s, 1080p @ 60 fps) · [`docs/assets/demo.mp4`](docs/assets/demo.mp4).*
 
-- **Resumen ejecutivo (One-Pager A4):** [`docs/mercat-conect-pitch.pdf`](docs/mercat-conect-pitch.pdf) (fuente editable en [`docs/mercat-conect-pitch.html`](docs/mercat-conect-pitch.html)).
+- **Resumen ejecutivo — Línea A (Mercados Municipales, 1 pág. A4):** [`docs/mercat-conect-linea-a-mercados.pdf`](docs/mercat-conect-linea-a-mercados.pdf) (fuente: [`docs/mercat-conect-linea-a-mercados.html`](docs/mercat-conect-linea-a-mercados.html)).
+- **Resumen ejecutivo — Línea B (Empresas · Ley 1/2025, 1 pág. A4):** [`docs/mercat-conect-linea-b-empresas.pdf`](docs/mercat-conect-linea-b-empresas.pdf) (fuente: [`docs/mercat-conect-linea-b-empresas.html`](docs/mercat-conect-linea-b-empresas.html)).
+- **Resumen ejecutivo combinado (One-Pager A4):** [`docs/mercat-conect-pitch.pdf`](docs/mercat-conect-pitch.pdf) (fuente: [`docs/mercat-conect-pitch.html`](docs/mercat-conect-pitch.html)).
 
 ## Arranque
 
