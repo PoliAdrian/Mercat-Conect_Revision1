@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     DEMO_SEED: int = 42
     DEMO_CLOCK_START: str = "2026-10-16T12:00:00+02:00"
     DEMO_CLOCK_PAUSED: bool = False
+    DEMO_PROTECT_ACCOUNTS: bool = True
     AGE_VERIFIER: str = "fake"
     PAYMENT_PROVIDER: str = "fake"
     LOCKER_TRANSPORT: str = "inprocess"

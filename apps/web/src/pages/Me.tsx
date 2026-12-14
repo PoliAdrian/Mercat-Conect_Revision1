@@ -7,6 +7,7 @@ import { UserAvatar } from '../components/UserAvatar'
 import { useI18n } from '../i18n'
 import { useAuth } from '../state/auth'
 import { useLive } from '../state/live'
+import { useServerTime } from '../state/servertime'
 import { useAsync } from '../lib/hooks'
 import { dateLong, dateTime } from '../lib/format'
 
@@ -75,6 +76,7 @@ export function PointsPage() {
 export function ProfilePage() {
   const { t, lang, setLang } = useI18n()
   const { user, logout, setUser } = useAuth()
+  const { demoMode } = useServerTime()
   const nav = useNavigate()
   const res = useAsync(() => api.notifications(), [])
   useLive('notification.created', res.reload)
@@ -141,21 +143,34 @@ export function ProfilePage() {
         </div>
 
         <div className="space-y-3 border-t border-line pt-5">
-          {!!delErr && (delErr instanceof ApiError && delErr.status === 409 ? <Notice icon="alert" tone="warn">{t('profile.delBusy')}</Notice> : <ErrorBox error={delErr} />)}
-          {confirmDel ? (
-            <div className="space-y-3 rounded-2xl border border-danger/30 bg-danger-soft/60 p-4">
-              <Notice icon="alert" tone="bad">{t('profile.delWarn')}</Notice>
-              <div className="flex flex-wrap gap-2">
-                <button className="btn btn-danger" onClick={del}>
-                  <Icon name="trash" className="h-4.5 w-4.5" /> {t('profile.delConfirm')}
-                </button>
-                <button className="btn btn-secondary" onClick={() => setConfirmDel(false)}>{t('common.cancel')}</button>
-              </div>
+          {demoMode ? (
+            <div className="space-y-2.5">
+              <Notice icon="lock" tone="info">
+                {t('profile.delDemoDisabled', {}, 'En la demo abierta no se eliminan cuentas para que cualquier persona pueda volver a probar el recorrido.')}
+              </Notice>
+              <button className="btn btn-secondary opacity-60 cursor-not-allowed" disabled aria-disabled="true">
+                <Icon name="trash" className="h-4.5 w-4.5" /> {t('profile.delAcc')}
+              </button>
             </div>
           ) : (
-            <button className="btn btn-danger" onClick={() => setConfirmDel(true)}>
-              <Icon name="trash" className="h-4.5 w-4.5" /> {t('profile.delAcc')}
-            </button>
+            <>
+              {!!delErr && (delErr instanceof ApiError && delErr.status === 409 ? <Notice icon="alert" tone="warn">{t('profile.delBusy')}</Notice> : <ErrorBox error={delErr} />)}
+              {confirmDel ? (
+                <div className="space-y-3 rounded-2xl border border-danger/30 bg-danger-soft/60 p-4">
+                  <Notice icon="alert" tone="bad">{t('profile.delWarn')}</Notice>
+                  <div className="flex flex-wrap gap-2">
+                    <button className="btn btn-danger" onClick={del}>
+                      <Icon name="trash" className="h-4.5 w-4.5" /> {t('profile.delConfirm')}
+                    </button>
+                    <button className="btn btn-secondary" onClick={() => setConfirmDel(false)}>{t('common.cancel')}</button>
+                  </div>
+                </div>
+              ) : (
+                <button className="btn btn-danger" onClick={() => setConfirmDel(true)}>
+                  <Icon name="trash" className="h-4.5 w-4.5" /> {t('profile.delAcc')}
+                </button>
+              )}
+            </>
           )}
         </div>
       </section>

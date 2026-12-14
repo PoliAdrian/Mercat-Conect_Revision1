@@ -155,7 +155,8 @@
   "delAcc": "Eliminar mi cuenta",
   "delWarn": "Se anonimizarán tus datos personales. Esta acción no se puede deshacer.",
   "delConfirm": "Sí, eliminar mi cuenta",
-  "delBusy": "Hay pedidos en curso: recógelos o espera a que terminen antes de eliminar la cuenta."
+  "delBusy": "Hay pedidos en curso: recógelos o espera a que terminen antes de eliminar la cuenta.",
+  "delDemoDisabled": "En la demo abierta no se eliminan cuentas para que cualquier persona pueda volver a probar el recorrido."
  },
  "role": {
   "NEIGHBOR": "Vecino",

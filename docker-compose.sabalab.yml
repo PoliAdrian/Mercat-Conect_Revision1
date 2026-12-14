@@ -35,6 +35,7 @@ services:
       DEMO_SEED: ${DEMO_SEED:-42}
       DEMO_CLOCK_START: ${DEMO_CLOCK_START:-2026-10-16T12:00:00+02:00}
       DEMO_CLOCK_PAUSED: ${DEMO_CLOCK_PAUSED:-true}
+      DEMO_PROTECT_ACCOUNTS: ${DEMO_PROTECT_ACCOUNTS:-true}
       AGE_VERIFIER: ${AGE_VERIFIER:-fake}
       PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-fake}
       LOCKER_TRANSPORT: ${LOCKER_TRANSPORT:-sim}
@@ -51,7 +52,7 @@ services:
       - |
         set -e
         uv run --project apps/api alembic -c apps/api/alembic.ini upgrade head
-        uv run --project apps/api python -c "import os, subprocess, sys, psycopg; force = os.environ.get('FORCE_SEED', '').lower() == 'true'; conn = psycopg.connect(os.environ['DATABASE_URL'].replace('postgresql+psycopg://', 'postgresql://')); n = conn.execute('SELECT count(*) FROM markets').fetchone()[0]; a = conn.execute(\"SELECT count(*) FROM offers WHERE status = 'ACTIVE'\").fetchone()[0]; conn.close(); sys.exit(subprocess.call(['uv', 'run', '--project', 'apps/api', 'python', 'data/seed/run.py']) if (force or n == 0 or a == 0) else 0)"
+        uv run --project apps/api python -c "import os, subprocess, sys, psycopg; force = os.environ.get('FORCE_SEED', '').lower() == 'true'; conn = psycopg.connect(os.environ['DATABASE_URL'].replace('postgresql+psycopg://', 'postgresql://')); n = conn.execute('SELECT count(*) FROM markets').fetchone()[0]; a = conn.execute(\"SELECT count(*) FROM offers WHERE status = 'ACTIVE'\").fetchone()[0]; live = conn.execute(\"SELECT count(*) FROM orders o JOIN users u ON u.id = o.user_id WHERE u.email = 'marta@demo.test' AND o.status IN ('PAID', 'PREPARING', 'IN_LOCKER')\").fetchone()[0]; conn.close(); sys.exit(subprocess.call(['uv', 'run', '--project', 'apps/api', 'python', 'data/seed/run.py']) if (force or n == 0 or a == 0 or live == 0) else 0)"
         exec uv run --project apps/api uvicorn app.main:app --app-dir apps/api --host 0.0.0.0 --port 8000
     volumes:
       - uploads:/app/.demo/uploads

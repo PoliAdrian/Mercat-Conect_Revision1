@@ -18,6 +18,8 @@ from app.identidad.verifier import get_age_verifier
 
 def delete_account(db: Session, user: User) -> None:
     """§18.2: anonimiza los datos personales; los pedidos quedan sin identificar a la persona."""
+    if get_settings().DEMO_MODE and get_settings().DEMO_PROTECT_ACCOUNTS:
+        raise ApiError("forbidden", "errors.demo_account_protected")
     from app.db.models import Notification, Order, PushSubscription, Subscription
     active = db.scalar(select(Order.id).where(Order.user_id == user.id, Order.status.in_(
         ("HELD", "PAID", "PREPARING", "IN_LOCKER"))).limit(1))

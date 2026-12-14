@@ -8,6 +8,7 @@ import pytest
 
 # Entorno de pruebas ANTES de importar la app
 os.environ.setdefault("DEMO_MODE", "true")
+os.environ.setdefault("DEMO_PROTECT_ACCOUNTS", "false")
 os.environ["SCHEDULER_ENABLED"] = "false"
 os.environ["NOTIFIERS"] = "inapp"
 os.environ["MAIL_LOG_PATH"] = os.path.join(tempfile.gettempdir(), "mercat-test-mail.log")

@@ -155,7 +155,8 @@
   "delAcc": "Elimina el meu compte",
   "delWarn": "S'anonimitzaran les teues dades personals. Esta acció no es pot desfer.",
   "delConfirm": "Sí, elimina el meu compte",
-  "delBusy": "Hi ha comandes en curs: arreplega-les o espera que acaben abans d'eliminar el compte."
+  "delBusy": "Hi ha comandes en curs: arreplega-les o espera que acaben abans d'eliminar el compte.",
+  "delDemoDisabled": "En la demo oberta no s'eliminen comptes perquè qualsevol persona puga tornar a provar el recorregut."
  },
  "role": {
   "NEIGHBOR": "Veí",

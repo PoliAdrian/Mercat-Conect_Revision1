@@ -375,3 +375,17 @@ def test_coordenadas_del_mercado_en_stall(client, db, world):
     db.execute(text("update markets set lat=null, lng=null"))
     db.commit()
     assert client.get("/offers").json()["items"][0]["stall"]["market_lat"] is None
+
+
+def test_borrado_cuenta_bloqueado_en_demo_publica(db, world, monkeypatch):
+    from app.config import get_settings
+    world.make_user("marta")
+    monkeypatch.setenv("DEMO_PROTECT_ACCOUNTS", "true")
+    get_settings.cache_clear()
+    try:
+        c = login(new_client(), "marta@demo.test")
+        assert c.delete("/me").status_code == 403
+        assert c.get("/me").status_code == 200
+    finally:
+        monkeypatch.setenv("DEMO_PROTECT_ACCOUNTS", "false")
+        get_settings.cache_clear()
