@@ -11,12 +11,12 @@ Los puestos publican lo que les sobra cada día a precio reducido, los vecinos r
 ### Mercados Municipales (sector público)
 [![Demo de Mercat-Conect — Mercados Municipales](docs/assets/demo-mercados-poster.jpg)](docs/assets/demo-mercados.mp4)
 
-*Clic en la imagen para ver el vídeo (43 s, 1080p @ 60 fps) · [`docs/assets/demo-mercados.mp4`](docs/assets/demo-mercados.mp4).*
+*Clic en la imagen para ver el vídeo (46 s, 1080p @ 60 fps) · [`docs/assets/demo-mercados.mp4`](docs/assets/demo-mercados.mp4).*
 
 ### Empresas de alimentación (sector privado)
 [![Demo de Mercat-Conect — Empresas de alimentación](docs/assets/demo-empresas-poster.jpg)](docs/assets/demo-empresas.mp4)
 
-*Clic en la imagen para ver el vídeo (32 s, 1080p @ 60 fps) · [`docs/assets/demo-empresas.mp4`](docs/assets/demo-empresas.mp4).*
+*Clic en la imagen para ver el vídeo (48 s, 1080p @ 60 fps) · [`docs/assets/demo-empresas.mp4`](docs/assets/demo-empresas.mp4).*
 
 ### Resúmenes ejecutivos (1 página A4)
 - **Mercados Municipales (sector público):** [`docs/mercat-conect-linea-a-mercados.pdf`](docs/mercat-conect-linea-a-mercados.pdf) (fuente: [`docs/mercat-conect-linea-a-mercados.html`](docs/mercat-conect-linea-a-mercados.html)).
