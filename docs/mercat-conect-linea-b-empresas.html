@@ -128,12 +128,17 @@
   .phase-card strong { color: var(--ink); font-weight: 600; }
   .pilot-strip {
     background: var(--canvas); border: 1px solid var(--border); border-left: 3pt solid var(--saffron);
-    border-radius: 8px; padding: 2.7mm 3.6mm;
-    display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 4.5mm; align-items: center;
+    border-radius: 8px; padding: 2.3mm 3.6mm;
+    display: flex; flex-direction: column; gap: 2mm;
   }
-  .pilot-strip p { font-size: 7.3pt; line-height: 1.38; color: var(--ink-2); }
+  .pilot-strip p { font-size: 7.2pt; line-height: 1.36; color: var(--ink-2); }
   .pilot-strip strong { color: var(--ink); font-weight: 700; }
-  .pilot-team { border-left: 1px solid var(--border); padding-left: 4mm; }
+  .pilot-team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm;
+    border-top: 1px solid var(--border); padding-top: 1.8mm;
+  }
+  .team-member strong { display: block; font-size: 7pt; color: var(--ink); line-height: 1.25; }
+  .team-member a { display: block; font-size: 6.7pt; color: var(--navy); line-height: 1.28; text-decoration: none; }
   .footer {
     padding: 2.5mm 13mm 3mm 13mm; border-top: 1px solid var(--border); background: var(--canvas);
     display: flex; justify-content: space-between; align-items: center; gap: 6mm;
@@ -276,9 +281,11 @@
       <div>
         <p><strong>¿Quieres verlo en acción?</strong> Te enseñamos el prototipo actual y valoramos juntos cómo adaptarlo a tu operativa en una primera prueba piloto.</p>
       </div>
-      <div class="pilot-team">
-        <p><strong>Adrián Sabater</strong> · Desarrollo · València</p>
-        <p>Demo y código: <a href="https://github.com/PoliAdrian/Mercat-Conect_Revision1">github.com/PoliAdrian/Mercat-Conect_Revision1</a></p>
+      <div class="pilot-team-grid">
+        <div class="team-member"><strong>Gabriel Borràs Roger</strong><a href="mailto:gborrog@upv.edu.es">gborrog@upv.edu.es</a></div>
+        <div class="team-member"><strong>Adrián Sabater Perales</strong><a href="mailto:asabper@upv.edu.es">asabper@upv.edu.es</a></div>
+        <div class="team-member"><strong>Bautista Dahn Costante</strong><a href="mailto:bdahcos@upv.edu.es">bdahcos@upv.edu.es</a></div>
+        <div class="team-member"><strong>Fabricio Cabrera Tisalema</strong><a href="mailto:fcartis@upv.edu.es">fcartis@upv.edu.es</a></div>
       </div>
     </section>
 
