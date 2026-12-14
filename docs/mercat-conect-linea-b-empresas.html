@@ -89,11 +89,22 @@
   .card p { font-size: 7.3pt; line-height: 1.39; color: var(--ink-2); }
   .card strong { color: var(--ink); font-weight: 600; }
   .preview-band {
-    background: var(--navy-dark); color: #ffffff; border-radius: 9px; padding: 3.5mm 4.2mm;
-    display: grid; grid-template-columns: 74mm 1fr; gap: 4.5mm; align-items: center;
+    background: var(--navy-dark); color: #ffffff; border-radius: 9px; padding: 3.3mm 4mm;
+    display: grid; grid-template-columns: 100.5mm 1fr; gap: 4.2mm; align-items: center;
   }
-  .preview-img-wrap { width: 74mm; border-radius: 5px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.22); background: #ffffff; }
-  .preview-img-wrap img { width: 100%; display: block; }
+  .preview-shots {
+    display: grid; grid-template-columns: 56mm 42mm; gap: 2.5mm; align-items: start;
+  }
+  .shot-card { display: flex; flex-direction: column; gap: 1mm; }
+  .preview-img-wrap {
+    width: 100%; height: 35mm; border-radius: 5px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.22); background: #ffffff;
+  }
+  .preview-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .shot-caption {
+    font-size: 6.1pt; font-weight: 600; color: rgba(255, 255, 255, 0.72);
+    letter-spacing: 0.01em; text-align: center;
+  }
   .preview-kicker { font-family: var(--font-display); font-size: 6.9pt; font-weight: 700; color: var(--saffron); margin-bottom: 0.9mm; }
   .preview-copy h3 { font-family: var(--font-display); font-size: 9pt; font-weight: 800; color: #ffffff; margin-bottom: 1.1mm; line-height: 1.22; }
   .preview-copy p { font-size: 7.3pt; line-height: 1.39; color: rgba(255, 255, 255, 0.86); margin-bottom: 1.5mm; }
@@ -143,14 +154,14 @@
       </span>
       <span>Mercat-Conect</span>
       <span class="brand-sep">|</span>
-      <span class="brand-sub">Gestión de excedentes y donaciones</span>
+      <span class="brand-sub">Rescate de excedentes y control de mermas</span>
       <span class="brand-pill">Empresas de alimentación</span>
     </div>
     <h1 class="hero-title">
-      Controla tus mermas diarias,
-      <span>sin hojas de cálculo ni papeleo.</span>
+      Da salida a tu excedente diario,
+      <span>recupera margen y controla tus mermas.</span>
     </h1>
-    <p class="hero-lead">Una herramienta sencilla para distribuidores, supermercados e industria alimentaria: registra qué sobra cada día, da salida o dona el género con comprobante y ten los datos ordenados para dirección y para la nueva normativa de desperdicio.</p>
+    <p class="hero-lead">Mercat-Conect es una plataforma que rescata el producto fresco sobrante antes del cierre: permite venderlo a precio rebajado con recogida ágil por código, derivar lo no vendido a entidades sociales y tener todo el registro de mermas y donaciones en un solo panel.</p>
   </header>
 
   <main class="content">
@@ -158,21 +169,21 @@
     <section>
       <div class="section-tag">
         <span class="tag-num">01</span>
-        <span class="tag-label">El problema en el día a día</span>
+        <span class="tag-label">El problema y la oportunidad</span>
       </div>
-      <h2>Cada semana se pierde género y tiempo administrativo por falta de registro simple</h2>
+      <h2>Cada día sobra producto en buen estado que se pierde sin retorno ni registro</h2>
       <div class="grid-3">
         <div class="col-ruled">
-          <h3>Mermas sin visibilidad</h3>
-          <p>En muchos centros y almacenes el sobrante se anota tarde, en papel o en Excels distintos. Sin datos claros, resulta difícil saber <strong>cuánto se pierde y en qué producto</strong>.</p>
+          <h3>Excedente fresco sin salida</h3>
+          <p>En tiendas, supermercados y almacenes el género cercano a cierre o caducidad acaba en merma porque falta un canal rápido para <strong>darle salida al momento</strong> y recuperar margen.</p>
         </div>
         <div class="col-ruled">
-          <h3>Donaciones manuales</h3>
-          <p>Coordinar entregas con bancos de alimentos o entidades locales por teléfono o WhatsApp consume tiempo de almacén y deja los <strong>justificantes dispersos</strong>.</p>
+          <h3>Mermas y donaciones a mano</h3>
+          <p>Anotar sobrantes en papel o Excels y coordinar entregas con bancos de alimentos por teléfono o WhatsApp consume tiempo de equipo y deja los <strong>justificantes dispersos</strong>.</p>
         </div>
         <div class="col-ruled">
-          <h3>Documentación al día</h3>
-          <p>Con la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025</a>, las empresas alimentarias medianas y grandes deben llevar un plan de prevención y registrar sus donaciones de forma ordenada.</p>
+          <h3>Datos y normativa al día</h3>
+          <p>Sin trazabilidad es difícil saber cuánto se pierde ni en qué producto, y además la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6597">Ley 1/2025</a> pide llevar un plan de prevención y registro ordenado de donaciones.</p>
         </div>
       </div>
     </section>
@@ -180,38 +191,49 @@
     <section>
       <div class="section-tag">
         <span class="tag-num">02</span>
-        <span class="tag-label">Qué hace la herramienta</span>
+        <span class="tag-label">Cómo funciona Mercat-Conect</span>
       </div>
-      <h2>Apunta lo que sobra, dónalo con comprobante y saca el resumen automático</h2>
+      <h2>Publica el sobrante, véndelo o dónalo con código y saca el resumen automático</h2>
       <div class="grid-3">
         <div class="card">
-          <div class="card-kicker">01 · Registro diario</div>
-          <h3>Qué sobra y adónde va</h3>
-          <p>En segundos el equipo registra el lote sobrante y su destino real: <strong>venta rebajada, donación, alimentación animal o compost</strong>. Así sabes cuánto pierdes cada semana y dónde.</p>
+          <div class="card-kicker">01 · Venta rebajada</div>
+          <h3>Salida ágil antes del cierre</h3>
+          <p>El equipo publica el lote sobrante en segundos al precio que decide. El cliente reserva desde la web y <strong>recoge en tienda con código</strong>, sin bolsas sorpresa ni comisiones abusivas.</p>
         </div>
         <div class="card">
           <div class="card-kicker">02 · Entidades sociales</div>
-          <h3>Donaciones sin papeleo</h3>
-          <p>Avisa a bancos de alimentos y entidades colaboradoras desde la propia app y guarda automáticamente el <strong>comprobante de cada entrega</strong>, sin papeles sueltos ni mensajes perdidos.</p>
+          <h3>Donaciones con comprobante</h3>
+          <p>Lo que no se vende al cierre se ofrece desde la propia app a bancos de alimentos y entidades colaboradoras, guardando automáticamente el <strong>comprobante de cada entrega</strong>.</p>
         </div>
         <div class="card">
-          <div class="card-kicker">03 · Informes</div>
-          <h3>Resumen listo en un clic</h3>
-          <p>Saca informes automáticos por mes o por centro con kilos aprovechados y donados, listos para revisar con dirección o presentar si te los piden en una auditoría.</p>
+          <div class="card-kicker">03 · Control e informes</div>
+          <h3>Registro listo en un clic</h3>
+          <p>Cada lote queda trazado según su destino real (<strong>venta, donación, alimentación animal o compost</strong>) con informes descargables en CSV por mes o por centro para dirección y auditoría.</p>
         </div>
       </div>
     </section>
 
     <section class="preview-band">
-      <div class="preview-img-wrap">
-        <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-admin-impact.png" alt="Panel de seguimiento, donaciones y exportación CSV de Mercat-Conect">
+      <div class="preview-shots">
+        <div class="shot-card">
+          <div class="preview-img-wrap">
+            <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-dashboard.png" alt="Escaparate de excedentes frescos de Mercat-Conect">
+          </div>
+          <span class="shot-caption">Escaparate de venta rebajada</span>
+        </div>
+        <div class="shot-card">
+          <div class="preview-img-wrap">
+            <img src="file:///var/home/adrian/Proyectos/mercaconnect/docs/assets/ui-admin-impact.png" alt="Panel de impacto, donaciones y exportación CSV de Mercat-Conect">
+          </div>
+          <span class="shot-caption">Panel de impacto y CSV</span>
+        </div>
       </div>
       <div class="preview-copy">
-        <div class="preview-kicker">Base operativa ya construida (prototipo funcional)</div>
-        <h3>Seguimiento de excedentes, donaciones y exportación en CSV</h3>
-        <p>El motor de Mercat-Conect ya registra excedentes diarios, gestiona salidas, deriva género a entidades sociales y genera métricas claras y descargables por centro.</p>
+        <div class="preview-kicker">Prototipo funcional en web y móvil</div>
+        <h3>Del escaparate al panel de control en un mismo flujo</h3>
+        <p>El prototipo actual ya cubre todo el recorrido: publicación de lotes, reserva con código, donación a entidades sociales y panel de kilos rescatados, donados e ingresos.</p>
         <div class="demo-note">
-          <strong>Estado del prototipo:</strong> la base de registro, donación y analítica ya funciona en la demo; las vistas específicas de <strong>acuerdos, justificantes e informe de prevención</strong> se adaptan a la operativa real de cada empresa.
+          <strong>Estado del prototipo:</strong> el circuito de venta, donación y analítica ya funciona en la demo; las vistas específicas de <strong>acuerdos, justificantes e informe de prevención</strong> se adaptan a la operativa real de cada empresa.
         </div>
       </div>
     </section>
