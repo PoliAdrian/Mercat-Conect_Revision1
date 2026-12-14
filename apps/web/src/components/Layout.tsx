@@ -111,6 +111,72 @@ function LangSwitcher({ compact = false }: { compact?: boolean }) {
   )
 }
 
+function DemoRoleSwitcher({ compact = false }: { compact?: boolean }) {
+  const { user, switchDemoAccount } = useAuth()
+  const { demoMode } = useServerTime()
+  const { t } = useI18n()
+  const nav = useNavigate()
+  const [busy, setBusy] = useState<string | null>(null)
+
+  if (!demoMode) return null
+
+  const roles = [
+    { email: 'marta@demo.test', role: 'NEIGHBOR', label: t('demo.roleBuyer', {}, 'Vecina'), home: '/' },
+    { email: 'pepa@demo.test', role: 'PRODUCER', label: t('demo.roleSeller', {}, 'Puesto'), home: '/productor' },
+    { email: 'gestion@demo.test', role: 'MANAGER', label: t('demo.roleAdmin', {}, 'Gestión'), home: '/admin' },
+  ] as const
+
+  async function pick(email: string, home: string) {
+    if (busy || user?.email === email) return
+    setBusy(email)
+    try {
+      const u = await switchDemoAccount(email)
+      if (u) nav(home)
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  return (
+    <div className={compact ? '' : 'space-y-1.5'}>
+      {!compact && (
+        <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-muted">
+          {t('demo.switchRole', {}, 'Probar como')}
+        </p>
+      )}
+      <div
+        role="group"
+        aria-label={t('demo.switchRole', {}, 'Probar como')}
+        className={`inline-grid grid-cols-3 rounded-full border border-line bg-paper p-0.5 ${compact ? '' : 'w-full'}`}
+      >
+        {roles.map((r) => {
+          const active = user?.role === r.role
+          return (
+            <button
+              key={r.email}
+              type="button"
+              disabled={busy !== null}
+              aria-pressed={active}
+              onClick={() => void pick(r.email, r.home)}
+              className={`rounded-full font-semibold transition-all ${
+                compact ? 'min-h-8 px-2.5 text-[11px]' : 'min-h-8 px-2 text-[11px]'
+              } ${
+                active
+                  ? user?.role === 'PRODUCER'
+                    ? 'bg-brand font-bold text-[#061522] shadow-[0_1px_3px_rgba(0,0,0,0.25)]'
+                    : 'bg-brand text-white shadow-[0_1px_3px_rgba(15,27,36,0.16)]'
+                  : 'text-muted hover:text-ink'
+              }`}
+            >
+              {busy === r.email ? '…' : r.label}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 function NavList({ items, variant }: { items: NavItem[]; variant: 'bottom' | 'side' }) {
   return (
     <ul className={variant === 'bottom' ? 'mx-auto flex max-w-xl justify-around px-1 py-1' : 'flex flex-col gap-1'}>
@@ -322,6 +388,7 @@ export function Layout() {
           </nav>
 
           <div className="space-y-3 border-t border-line pt-4">
+            <DemoRoleSwitcher />
             {user && (
               <div className="flex items-center gap-1.5 rounded-2xl border border-line bg-paper/70 p-1.5">
                 <Link
@@ -388,6 +455,7 @@ export function Layout() {
               </nav>
 
               <div className="flex items-center gap-2.5">
+                <DemoRoleSwitcher compact />
                 <LangSwitcher compact />
                 <Link
                   to="/perfil"
@@ -419,6 +487,9 @@ export function Layout() {
         <header className="sticky top-7 z-30 flex items-center justify-between gap-2 border-b border-line bg-canvas/95 px-4 py-2.5 backdrop-blur lg:hidden">
           <BrandMark compact isProducer={isProducer} />
           <div className="flex items-center gap-1.5">
+            <div className="hidden sm:block">
+              <DemoRoleSwitcher compact />
+            </div>
             {neighbor && points && (
               <Link
                 to="/puntos"

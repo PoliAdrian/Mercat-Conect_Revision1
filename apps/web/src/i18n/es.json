@@ -451,7 +451,11 @@
   "lockers": "Taquillas virtuales",
   "techModeOn": "Modo técnico activo",
   "techModeToggle": "Modo técnico",
-  "clientMode": "Modo presentación"
+  "clientMode": "Modo presentación",
+  "switchRole": "Probar como",
+  "roleBuyer": "Vecina",
+  "roleSeller": "Puesto",
+  "roleAdmin": "Gestión"
  },
  "lock": {
   "title": "Taquillas virtuales",

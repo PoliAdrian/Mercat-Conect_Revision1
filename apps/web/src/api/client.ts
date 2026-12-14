@@ -123,6 +123,7 @@ export const api = {
   demoSimulate: (b: { offer_id?: string; buyers?: number; scenario?: 'peak' | 'steady' | 'closing' }) =>
     post<{ attempted?: number; held?: number; denied?: number }>('/demo/simulate', b),
   demoReset: () => post<void>('/demo/reset'),
+  demoResetIfDirty: () => post<void>('/demo/reset-if-dirty'),
   demoClearOffers: () => post<void>('/demo/clear-offers'),
   simLockers: () => get<{ items: SimLocker[] }>('/sim/lockers'),
   simLockerNetwork: (id: string, online: boolean) => post<SimLocker>(`/sim/lockers/${id}/network`, { online }),

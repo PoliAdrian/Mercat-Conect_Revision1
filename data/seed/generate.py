@@ -698,37 +698,39 @@ class Builder:
         return self.ds
 
     def seed_demo_interaction(self, today_offers: list[dict]) -> None:
-        """Deja preparada la interaccion viva Marta <-> Pepa para recorrer la demo sin pasos previos."""
+        """Deja preparada la interaccion viva Marta <-> Pepa y varios pedidos de clientes hoy en el mostrador de Pepa."""
         marta = self.users["marta"]
-        pid = self.pseudo(str(marta["id"]))
         pepa_today = [o for o in today_offers if o["stall"]["name"] in PEPA_STALLS]
-        # Asegurar stock amplio en todas las ofertas activas de Pepa para que Marta pueda comprar en directo
+        # Asegurar stock amplio en todas las ofertas activas de Pepa para compras en directo y pedidos vivos
         for off in pepa_today:
             off["status"] = "ACTIVE"
-            if off["avail"] < 6:
-                diff = 6 - off["avail"]
+            if off["avail"] < 10:
+                diff = 10 - off["avail"]
                 off["qty_total"] += diff
-                off["avail"] = 6
+                off["avail"] = 10
 
-        def _create_live_order(off: dict, target_status: str, mins_ago: int) -> None:
+        def _create_live_order(buyer: dict, off: dict, target_status: str, mins_ago: int, units: int = 1) -> None:
+            pid = self.pseudo(str(buyer["id"]))
             held = self.T - timedelta(minutes=mins_ago)
             paid = held + timedelta(minutes=1)
             oid = self.uid("order")
             os_ = str(oid)
             wk = week_key(held)
-            units = 1
-            cost = max(1, int(off["policy"]["base"]["points_per_unit"]))
+            cost = max(1, int(off["policy"]["base"]["points_per_unit"])) * units
+            # Respetar el limite semanal de 100 pts del comprador
+            if self.spent.get((buyer["id"], wk), 0) + cost > ALLOWANCE:
+                return
             total = units * off["price"]
-            off["avail"] = max(1, off["avail"] - units)
+            off["avail"] = max(2, off["avail"] - units)
             off["n_orders"] += 1
             off["last_order"] = held
 
-            self.add("orders", id=oid, user_id=marta["id"], stall_id=off["stall"]["id"], status=target_status,
+            self.add("orders", id=oid, user_id=buyer["id"], stall_id=off["stall"]["id"], status=target_status,
                      total_cents=total, points_cost=cost, rules_applied=[], idempotency_key=f"demo-live-{oid}",
                      hold_expires_at=None, pickup_until=off["puntil"], created_at=held)
             self.add("order_items", order_id=oid, offer_id=off["id"], qty=units, unit_cents=off["price"])
-            self.spent[(marta["id"], wk)] = self.spent.get((marta["id"], wk), 0) + cost
-            self.add("points_ledger", user_id=marta["id"], week_key=wk, delta=-cost, reason="PURCHASE",
+            self.spent[(buyer["id"], wk)] = self.spent.get((buyer["id"], wk), 0) + cost
+            self.add("points_ledger", user_id=buyer["id"], week_key=wk, delta=-cost, reason="PURCHASE",
                      order_id=oid, created_at=held)
             self.ev(held, "order.held", oid, {"order_id": os_, "user_pseudo_id": pid, "offer_id": str(off["id"]),
                                               "qty": units, "points_cost": cost, "rules_applied": []})
@@ -738,9 +740,9 @@ class Builder:
                      status="SUCCEEDED", created_at=paid)
             self.ev(paid, "order.paid", oid, {"order_id": os_, "amount_cents": total})
 
-            if target_status == "IN_LOCKER":
+            if target_status in ("PREPARING", "IN_LOCKER"):
                 prep = paid + timedelta(minutes=2)
-                dep = paid + timedelta(minutes=6)
+                dep = (paid + timedelta(minutes=6)) if target_status == "IN_LOCKER" else None
                 zone = off["product"]["food_class"]
                 lks = [lk for lk in self.lockers if lk["market"] == off["stall"]["market"]]
                 comps = [c for lk in lks for c in lk["comps"]
@@ -749,24 +751,42 @@ class Builder:
                 self.add("deposits", id=self.uid("deposit"), order_id=oid, compartment_id=comp["id"],
                          code_hash=hashlib.sha256(f"{self.seed}/code/{oid}".encode()).digest(),
                          valid_from=prep, valid_until=off["puntil"], deposited_at=dep, picked_up_at=None)
-                self.busy[comp["id"]] = "OCCUPIED"
-                self.ev(dep, "order.deposited", oid, {"order_id": os_, "compartment_id": str(comp["id"]),
-                                                      "seconds_since_paid": int((dep - paid).total_seconds())})
-                self.add("notifications", user_id=marta["id"], kind="order.ready",
-                         payload={"order_id": os_, "slot": comp["slot"]}, read_at=None, created_at=dep)
-            else:
-                self.add("notifications", user_id=marta["id"], kind="order.status",
+                self.busy[comp["id"]] = "OCCUPIED" if target_status == "IN_LOCKER" else "RESERVED"
+                if dep is not None:
+                    self.ev(dep, "order.deposited", oid, {"order_id": os_, "compartment_id": str(comp["id"]),
+                                                          "seconds_since_paid": int((dep - paid).total_seconds())})
+                if buyer["key"] == "marta" and target_status == "IN_LOCKER":
+                    self.add("notifications", user_id=buyer["id"], kind="order.ready",
+                             payload={"order_id": os_, "slot": comp["slot"]}, read_at=None, created_at=dep)
+            elif buyer["key"] == "marta":
+                self.add("notifications", user_id=buyer["id"], kind="order.status",
                          payload={"order_id": os_, "status": target_status}, read_at=None, created_at=paid)
 
-        # 1) Pedido recien pagado por Marta a Fruteria La Huerta de Pepa (esperando en el mostrador de Pepa)
         tom = next((o for o in pepa_today if o["product"]["name"] == "Tomates de la huerta"), None)
-        if tom is not None:
-            _create_live_order(tom, "PAID", mins_ago=4)
+        fresas = next((o for o in pepa_today if o["product"]["name"] == "Fresas"), None)
+        ben_offers = [o for o in pepa_today if o["stall"]["name"] == "Frutas y Verduras Francisco Catalá"]
+        ben1 = ben_offers[0] if len(ben_offers) > 0 else None
+        ben2 = ben_offers[1] if len(ben_offers) > 1 else ben1
 
-        # 2) Pedido ya depositado en taquilla por Pepa (Benimaclet) listo para recoger por Marta con QR
-        ben = next((o for o in pepa_today if o["stall"]["name"] == "Frutas y Verduras Francisco Catalá"), None)
-        if ben is not None:
-            _create_live_order(ben, "IN_LOCKER", mins_ago=12)
+        # 1) Pedidos de Marta (compradora demo) con Pepa
+        if tom is not None:
+            _create_live_order(marta, tom, "PAID", mins_ago=4, units=1)
+        if ben1 is not None:
+            _create_live_order(marta, ben1, "IN_LOCKER", mins_ago=12, units=1)
+
+        # 2) Pedidos vivos de varios vecinos hoy en los puestos de Pepa (mostrador activo para probar aceptar y depositar)
+        demo_buyers = [u for u in self.neighbors if self.spent.get((u["id"], self.cur_week), 0) <= 60][:6]
+        plan = [
+            (fresas or tom, "PAID", 3, 2),
+            (ben2 or ben1, "PAID", 5, 1),
+            (tom, "PREPARING", 8, 2),
+            (ben1, "PREPARING", 10, 1),
+            (fresas or tom, "IN_LOCKER", 15, 1),
+            (ben2 or ben1, "PAID", 2, 2),
+        ]
+        for buyer, (off, st_, mins_, u_qty) in zip(demo_buyers, plan):
+            if off is not None:
+                _create_live_order(buyer, off, st_, mins_ago=mins_, units=u_qty)
 
     def finalize(self) -> None:
         rng = self.rng

@@ -451,7 +451,11 @@
   "lockers": "Taquilles virtuals",
   "techModeOn": "Mode tècnic actiu",
   "techModeToggle": "Mode tècnic",
-  "clientMode": "Mode presentació"
+  "clientMode": "Mode presentació",
+  "switchRole": "Provar com a",
+  "roleBuyer": "Veïna",
+  "roleSeller": "Parada",
+  "roleAdmin": "Gestió"
  },
  "lock": {
   "title": "Taquilles virtuals",

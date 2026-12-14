@@ -49,8 +49,20 @@ def create_app() -> FastAPI:
     register_handlers(app)
     app.add_middleware(SecurityHeadersMiddleware, hsts=s.COOKIE_SECURE)
     if s.DEMO_MODE:
+        from fastapi import Request
+        from app.demo.router import mark_demo_dirty
+
         app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                            allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+
+        @app.middleware("http")
+        async def _track_demo_mutations(request: Request, call_next):
+            resp = await call_next(request)
+            if request.method in ("POST", "PUT", "PATCH", "DELETE") and resp.status_code < 400:
+                p = request.url.path
+                if not p.startswith("/auth/") and not p.startswith("/demo/reset") and p != "/demo/clock":
+                    mark_demo_dirty()
+            return resp
 
     @app.get("/healthz")
     def healthz() -> dict:

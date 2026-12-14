@@ -3,6 +3,7 @@ import hashlib
 import random
 import subprocess
 import sys
+import threading
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -29,6 +30,17 @@ from app.taquillas.transport import get_transport
 
 router = APIRouter(tags=["demo"])
 REPO_ROOT = Path(__file__).resolve().parents[4]
+_RESET_LOCK = threading.Lock()
+_DEMO_DIRTY = False
+
+
+def mark_demo_dirty() -> None:
+    global _DEMO_DIRTY
+    _DEMO_DIRTY = True
+
+
+def is_demo_dirty() -> bool:
+    return _DEMO_DIRTY
 
 
 class ClockBody(BaseModel):
@@ -118,8 +130,8 @@ def clear_offers(db: Session = Depends(get_db)):
     return Response(status_code=204)
 
 
-@router.post("/demo/reset", status_code=204)
-def reset(db: Session = Depends(get_db)):
+def _run_reset(db: Session) -> None:
+    global _DEMO_DIRTY
     script = REPO_ROOT / "data" / "seed" / "run.py"
     if not script.exists():
         raise ApiError("conflict", "errors.seed_unavailable", status=503, path="data/seed/run.py")
@@ -144,3 +156,20 @@ def reset(db: Session = Depends(get_db)):
     t.reset()
     with SessionLocal() as d:
         taq.sync_from_db(d)
+    _DEMO_DIRTY = False
+
+
+@router.post("/demo/reset", status_code=204)
+def reset(db: Session = Depends(get_db)):
+    with _RESET_LOCK:
+        _run_reset(db)
+
+
+@router.post("/demo/reset-if-dirty", status_code=204)
+def reset_if_dirty(db: Session = Depends(get_db)):
+    """Reinicia la demo solo si alguna visita anterior ha modificado datos (0 ms si ya está limpia)."""
+    with _RESET_LOCK:
+        if not _DEMO_DIRTY:
+            return Response(status_code=204)
+        _run_reset(db)
+    return Response(status_code=204)
