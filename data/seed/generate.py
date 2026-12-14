@@ -65,7 +65,12 @@ MARKETS = [  # nombre real, lat, lng, abre, cierra, ofertas desde
     ("Mercado Central", 39.4739, -0.3787, time(7, 0), time(15, 0), time(11, 30)),
     ("Benimaclet (barrio)", 39.4893, -0.3585, time(8, 0), time(14, 30), time(11, 30)),  # Plaça de Benimaclet
 ]
-LOCKERS = [(0, "LOCKER-RUZ-01"), (0, "LOCKER-RUZ-02"), (1, "LOCKER-COL-01"), (2, "LOCKER-CEN-01"), (3, "LOCKER-BEN-01")]
+LOCKERS = [
+    (0, "LOCKER-RUZ-01"), (0, "LOCKER-RUZ-02"),
+    (1, "LOCKER-COL-01"), (1, "LOCKER-COL-02"),
+    (2, "LOCKER-CEN-01"), (2, "LOCKER-CEN-02"),
+    (3, "LOCKER-BEN-01"), (3, "LOCKER-BEN-02"), (3, "LOCKER-BEN-03"),
+]
 STALLS = [  # (mercado, nombre ficticio, categoria, mitad del catalogo o nombres concretos)
     (0, "Frutería La Huerta de Pepa", "fruta", 0), (0, "Pescados Mar de Ruzafa", "pescado", 0),
     (0, "Forn del Barri", "panaderia", 0), (0, "Carnes Ca Tonet", "carne", ("Ternera picada", "Longaniza", "Pollo troceado")),
